@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSK 5A Mandarin - Indonesia (lcnpalembang-08994477998)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Montserrat:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .chinese-font {
+      font-family: 'Noto Sans SC', sans-serif;
+    }
+    
+    /* Enhanced Hover Animation - Smooth Fade + Rise Effect */
+    .vocab-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: visible;
+    }
+    
+    .vocab-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .vocab-card .hover-content {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      max-height: 0;
+      overflow: hidden;
+      padding: 0;
+      pointer-events: none;
+    }
+    
+    .vocab-card:hover .hover-content {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 180px;
+      padding: 20px;
+      pointer-events: auto;
+    }
+    
+    /* Flashcard Flip Animation */
+    .flashcard {
+      perspective: 1000px;
+      height: 400px;
+      cursor: pointer;
+    }
+    
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+    
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+    
+    /* Audio Button Animation */
+    .audio-btn {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .audio-btn:hover {
+      transform: scale(1.25);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    
+    .audio-btn:active {
+      transform: scale(0.9);
+    }
+    
+    /* Learn Button Animation */
+    .learn-btn {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .learn-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    
+    /* Progress Animation */
+    @keyframes progressFill {
+      from { width: 0; }
+    }
+    
+    .progress-bar {
+      animation: progressFill 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Slide Mode Animation */
+    .slide-container {
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Toast Message Animation */
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    
+    @keyframes slideOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+    }
+    
+    /* Pulse Animation for Celebration */
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+    
+    /* Category Badge Hover */
+    .category-badge {
+      transition: all 0.3s ease;
+    }
+    
+    .vocab-card:hover .category-badge {
+      transform: scale(1.05);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full">
+  <main id="app" class="h-full w-full overflow-auto"></main>
+  <script>
+    // HSK 2 Vocabulary Data (250 words)
+    const hsk2Vocabulary = [
+  { id: "001", hanzi: "细节", pinyin: "xìjié", indonesian: "detail; rinci", category: "HSK5A Lesson 1", example: "他的计划非常注意细节。" },
+  { id: "002", hanzi: "电台", pinyin: "diàntái", indonesian: "stasiun radio", category: "HSK5A Lesson 1", example: "我每天早上听电台新闻。" },
+  { id: "003", hanzi: "恩爱", pinyin: "ēn'ài", indonesian: "kasih sayang (suami-istri)", category: "HSK5A Lesson 1", example: "他们夫妻一直很恩爱。" },
+  { id: "004", hanzi: "对比", pinyin: "duìbǐ", indonesian: "membandingkan", category: "HSK5A Lesson 1", example: "我们可以对比两种方法的效果。" },
+  { id: "005", hanzi: "入围", pinyin: "rù wéi", indonesian: "terpilih", category: "HSK5A Lesson 1", example: "这部电影成功入围最佳影片奖。" },
+  { id: "006", hanzi: "评委", pinyin: "pínɡwěi", indonesian: "juri, panelis", category: "HSK5A Lesson 1", example: "评委们认真讨论了每个参赛作品。" },
+  { id: "007", hanzi: "如何", pinyin: "rúhé", indonesian: "bagaimana", category: "HSK5A Lesson 1", example: "你知道如何解决这个问题吗？" },
+  { id: "008", hanzi: "瘫痪", pinyin: "tānhuàn", indonesian: "melumpuhkan; lumpuh", category: "HSK5A Lesson 1", example: "交通瘫痪了，很多人迟到了。" },
+  { id: "009", hanzi: "离婚", pinyin: "líhūn", indonesian: "bercerai", category: "HSK5A Lesson 1", example: "他们去年离婚了。" },
+  { id: "010", hanzi: "自杀", pinyin: "zìshā", indonesian: "bunuh diri", category: "HSK5A Lesson 1", example: "他试图自杀，但被及时救了。" },
+  { id: "011", hanzi: "抱怨", pinyin: "bàoyuàn", indonesian: "mengomel; menggerutu", category: "HSK5A Lesson 1", example: "她总是抱怨工作太累。" },
+  { id: "012", hanzi: "爱护", pinyin: "àihù", indonesian: "menyayangi dan melindungi", category: "HSK5A Lesson 1", example: "我们应该爱护环境。" },
+  { id: "013", hanzi: "婚姻", pinyin: "hūnyīn", indonesian: "perkawinan", category: "HSK5A Lesson 1", example: "婚姻需要双方的努力。" },
+  { id: "014", hanzi: "吵架", pinyin: "chǎojià", indonesian: "bercekcok; ribut", category: "HSK5A Lesson 1", example: "他们昨天又吵架了。" },
+  { id: "015", hanzi: "相敬如宾", pinyin: "xiānɡjìnɡ-rúbīn", indonesian: "(antara suami istri saling menghormati)", category: "HSK5A Lesson 1", example: "老两口一直相敬如宾。" },
+  { id: "016", hanzi: "暗暗", pinyin: "àn'àn", indonesian: "sembunyi-sembunyi", category: "HSK5A Lesson 1", example: "他暗暗记下了地址。" },
+  { id: "017", hanzi: "轮", pinyin: "lún", indonesian: "bergiliran; bergantian", category: "HSK5A Lesson 1", example: "我们轮流值班。" },
+  { id: "018", hanzi: "不耐烦", pinyin: "bù nài fán", indonesian: "tidak sabar", category: "HSK5A Lesson 1", example: "他显得很不耐烦。" },
+  { id: "019", hanzi: "靠", pinyin: "kào", indonesian: "bersandar; bergantung pada", category: "HSK5A Lesson 1", example: "孩子靠在妈妈肩膀上。" },
+  { id: "020", hanzi: "肩膀", pinyin: "jiānbǎnɡ", indonesian: "pundak, bahu", category: "HSK5A Lesson 1", example: "他肩膀受伤了。" },
+  { id: "021", hanzi: "喊", pinyin: "hǎn", indonesian: "berteriak, memanggil", category: "HSK5A Lesson 1", example: "孩子们在操场上喊着玩。" },
+  { id: "022", hanzi: "伸", pinyin: "shēn", indonesian: "mengulurkan", category: "HSK5A Lesson 1", example: "请伸出你的手。" },
+  { id: "023", hanzi: "手指", pinyin: "shǒuzhǐ", indonesian: "jari jemari", category: "HSK5A Lesson 1", example: "请用手指指一指这个地方。" },
+  { id: "024", hanzi: "歪歪扭扭", pinyin: "wāi wāi niǔ niǔ", indonesian: "mencang mencong", category: "HSK5A Lesson 1", example: "他写的字歪歪扭扭的。" },
+  { id: "025", hanzi: "递", pinyin: "dì", indonesian: "menyerahkan", category: "HSK5A Lesson 1", example: "请把信递给他。" },
+  { id: "026", hanzi: "脑袋", pinyin: "nǎodài", indonesian: "kepala", category: "HSK5A Lesson 1", example: "他脑袋受伤了。" },
+  { id: "027", hanzi: "女士", pinyin: "nǚshì", indonesian: "ibu; nyonya", category: "HSK5A Lesson 1", example: "女士，请问您找谁？" },
+  { id: "028", hanzi: "叙述", pinyin: "xù shù", indonesian: "mengisahkan", category: "HSK5A Lesson 1", example: "他详细叙述了事情经过。" },
+  { id: "029", hanzi: "居然", pinyin: "jūrán", indonesian: "diluar dugaan; tidak disangka", category: "HSK5A Lesson 1", example: "他居然赢得了比赛。" },
+  { id: "030", hanzi: "催", pinyin: "cuī", indonesian: "mendesak", category: "HSK5A Lesson 1", example: "他不断催我快点完成工作。" },
+  { id: "031", hanzi: "等待", pinyin: "děnɡdài", indonesian: "menanti", category: "HSK5A Lesson 1", example: "我们在车站等待朋友。" },
+  { id: "032", hanzi: "蚊子", pinyin: "wén zǐ", indonesian: "nyamuk", category: "HSK5A Lesson 1", example: "夏天蚊子很多。" },
+  { id: "033", hanzi: "半夜", pinyin: "bànyè", indonesian: "tengah malam", category: "HSK5A Lesson 1", example: "半夜他醒来喝水。" },
+  { id: "034", hanzi: "叮", pinyin: "dīnɡ", indonesian: "menggigit (nyamuk/serangga)", category: "HSK5A Lesson 1", example: "蚊子叮了我的手。" },
+  { id: "035", hanzi: "老婆", pinyin: "lǎopo", indonesian: "istri", category: "HSK5A Lesson 1", example: "他和老婆一起出门。" },
+  { id: "036", hanzi: "吵", pinyin: "chǎo", indonesian: "ribut; gaduh", category: "HSK5A Lesson 1", example: "孩子们吵得很厉害。" },
+  { id: "037", hanzi: "项", pinyin: "xiànɡ", indonesian: "satuan jenis pekerjaan", category: "HSK5A Lesson 1", example: "这项任务很重要。" },
+  { id: "038", hanzi: "患难与共", pinyin: "huànnán-yǔɡònɡ", indonesian: "senasib sepenanggungan", category: "HSK5A Lesson 1", example: "他们患难与共，关系非常深厚。" },
+  { id: "039", hanzi: "串", pinyin: "chuàn", indonesian: "satuan utk renteng, untai", category: "HSK5A Lesson 2", example: "一串葡萄很甜。" },
+  { id: "040", hanzi: "一辈子", pinyin: "yíbèizi", indonesian: "seumur hidup", category: "HSK5A Lesson 2", example: "他一辈子都在农村生活。" },
+  { id: "041", hanzi: "农村", pinyin: "nónɡcūn", indonesian: "pedesaan", category: "HSK5A Lesson 2", example: "我小时候住在农村。" },
+  { id: "042", hanzi: "屋子", pinyin: "wūzi", indonesian: "rumah", category: "HSK5A Lesson 2", example: "这个屋子很宽敞。" },
+  { id: "043", hanzi: "断", pinyin: "duàn", indonesian: "memutuskan; menghentikan", category: "HSK5A Lesson 2", example: "他断了这段关系。" },
+  { id: "044", hanzi: "以来", pinyin: "yìlái", indonesian: "sejak; selama", category: "HSK5A Lesson 2", example: "毕业以来，我一直在工作。" },
+  { id: "045", hanzi: "姥姥", pinyin: "lǎolǎo", indonesian: "nenek (dari ibu)", category: "HSK5A Lesson 2", example: "姥姥给我做了蛋糕。" },
+  { id: "046", hanzi: "舅舅", pinyin: "jiùjiù", indonesian: "paman", category: "HSK5A Lesson 2", example: "舅舅很喜欢孩子们。" },
+  { id: "047", hanzi: "姑姑", pinyin: "ɡū ɡū", indonesian: "bibi; adik kakak perempuan ayah", category: "HSK5A Lesson 2", example: "姑姑送我一本书。" },
+  { id: "048", hanzi: "坚决", pinyin: "jiānjué", indonesian: "teguh; tegas", category: "HSK5A Lesson 2", example: "他坚决不同意这个计划。" },
+  { id: "049", hanzi: "打工", pinyin: "dǎ ɡōnɡ", indonesian: "bekerja sebagai karyawan", category: "HSK5A Lesson 2", example: "他在城市里打工。" },
+  { id: "050", hanzi: "挣", pinyin: "zhènɡ", indonesian: "mencari nafkah", category: "HSK5A Lesson 2", example: "他每天努力挣钱。" },
+  { id: "051", hanzi: "县", pinyin: "xiàn", indonesian: "kabupaten", category: "HSK5A Lesson 2", example: "我家在这个县里。" },
+  { id: "052", hanzi: "套", pinyin: "tào", indonesian: "set; setel", category: "HSK5A Lesson 2", example: "我买了一套新衣服。" },
+  { id: "053", hanzi: "装修", pinyin: "zhuānɡxiū", indonesian: "merenovasi(ruang,kamar)", category: "HSK5A Lesson 2", example: "他们正在装修房子。" },
+  { id: "054", hanzi: "不得了", pinyin: "bùdéliǎo", indonesian: "bukan main; amat sangat", category: "HSK5A Lesson 2", example: "这件事情严重得不得了。" },
+  { id: "055", hanzi: "醉", pinyin: "zuì", indonesian: "mabuk", category: "HSK5A Lesson 2", example: "他喝醉了。" },
+  { id: "056", hanzi: "强烈", pinyin: "qiánɡliè", indonesian: "kuat; keras; hebat", category: "HSK5A Lesson 2", example: "他对这件事有强烈的意见。" },
+  { id: "057", hanzi: "夜", pinyin: "yè", indonesian: "malam", category: "HSK5A Lesson 2", example: "夜晚很安静。" },
+  { id: "058", hanzi: "锁", pinyin: "suǒ", indonesian: "kunci, mengunci", category: "HSK5A Lesson 2", example: "请把门锁好。" },
+  { id: "059", hanzi: "临", pinyin: "lín", indonesian: "segera, akan, menjelang", category: "HSK5A Lesson 2", example: "考试临近，他很紧张。" },
+  { id: "060", hanzi: "悄悄", pinyin: "qiāoqiāo", indonesian: "diam2", category: "HSK5A Lesson 2", example: "她悄悄走进房间。" },
+  { id: "061", hanzi: "晒", pinyin: "shài", indonesian: "menjemur", category: "HSK5A Lesson 2", example: "他在阳光下晒衣服。" },
+  { id: "062", hanzi: "被子", pinyin: "bèi zǐ", indonesian: "selimut", category: "HSK5A Lesson 2", example: "冬天盖厚被子。" },
+  { id: "063", hanzi: "长途", pinyin: "chánɡtú", indonesian: "jarak jauh", category: "HSK5A Lesson 2", example: "他要坐长途火车回家。" },
+  { id: "064", hanzi: "冻", pinyin: "dònɡ", indonesian: "membeku", category: "HSK5A Lesson 2", example: "河水已经冻了。" },
+  { id: "065", hanzi: "想象", pinyin: "xiǎnɡxiànɡ", indonesian: "membayangkan;mengimajinasikan", category: "HSK5A Lesson 2", example: "我可以想象那里的风景。" },
+  { id: "066", hanzi: "灰尘", pinyin: "huīchén", indonesian: "debu", category: "HSK5A Lesson 2", example: "房间里有很多灰尘。" },
+  { id: "067", hanzi: "亮", pinyin: "liànɡ", indonesian: "terang; bersinar", category: "HSK5A Lesson 2", example: "灯光很亮。" },
+  { id: "068", hanzi: "微笑", pinyin: "wēixiào", indonesian: "senyum tipis", category: "HSK5A Lesson 2", example: "她微笑着看我。" },
+  { id: "069", hanzi: "温暖", pinyin: "wēnnuǎn", indonesian: "hangat", category: "HSK5A Lesson 2", example: "阳光让人感到温暖。" },
+  { id: "070", hanzi: "立刻", pinyin: "lìkè", indonesian: "segera", category: "HSK5A Lesson 2", example: "我立刻去找他。" },
+  { id: "071", hanzi: "扑", pinyin: "pū", indonesian: "berlari; mendekat", category: "HSK5A Lesson 2", example: "小狗扑向主人。" },
+  { id: "072", hanzi: "卧室", pinyin: "wòshì", indonesian: "kamar tidur", category: "HSK5A Lesson 2", example: "卧室里很干净。" },
+  { id: "073", hanzi: "铺", pinyin: "pù", indonesian: "membentangkan; menyebar", category: "HSK5A Lesson 2", example: "他把地图铺在桌上。" },
+  { id: "074", hanzi: "飘", pinyin: "piāo", indonesian: "melayang(diudara), berkibar", category: "HSK5A Lesson 2", example: "旗子在风中飘。" },
+  { id: "075", hanzi: "阵", pinyin: "zhèn", indonesian: "satuan utk kejadian/gerak gerik dalam waktu pendek", category: "HSK5A Lesson 2", example: "下了一阵雨。" },
+  { id: "076", hanzi: "感受", pinyin: "ɡǎnshòu", indonesian: "merasakan", category: "HSK5A Lesson 2", example: "我能感受到他的快乐。" },
+  { id: "077", hanzi: "流泪", pinyin: "liúlèi", indonesian: "mengeluarkan air mata", category: "HSK5A Lesson 2", example: "看到感人的电影，她流泪了。" },
+  { id: "078", hanzi: "人生", pinyin: "rénshēnɡ", indonesian: "kehidupan manusia", category: "HSK5A Lesson 3", example: "人生充满挑战。" },
+  { id: "079", hanzi: "工人", pinyin: "ɡōnɡrén", indonesian: "buruh, pekerja", category: "HSK5A Lesson 3", example: "工人们正在施工。" },
+  { id: "080", hanzi: "稳定", pinyin: "wěndìnɡ", indonesian: "stabil", category: "HSK5A Lesson 3", example: "经济保持稳定。" },
+  { id: "081", hanzi: "待遇", pinyin: "dàiyù", indonesian: "imbalan, gaji", category: "HSK5A Lesson 3", example: "这份工作待遇很好。" },
+  { id: "082", hanzi: "发愁", pinyin: "fāchóu", indonesian: "gelisah, cemas, kuatir, cemberut", category: "HSK5A Lesson 3", example: "别为小事发愁。" },
+  { id: "083", hanzi: "平静", pinyin: "pínɡjìnɡ", indonesian: "tenang; tentram", category: "HSK5A Lesson 3", example: "湖面非常平静。" },
+  { id: "084", hanzi: "帆船", pinyin: "fānchuán", indonesian: "kapal layar", category: "HSK5A Lesson 3", example: "他开着帆船出海。" },
+  { id: "085", hanzi: "撞", pinyin: "zhuànɡ", indonesian: "menabrak", category: "HSK5A Lesson 3", example: "汽车撞到了路边的树。" },
+  { id: "086", hanzi: "艘", pinyin: "sōu", indonesian: "satuan utk kapal", category: "HSK5A Lesson 3", example: "港口停着三艘船。" },
+  { id: "087", hanzi: "航行", pinyin: "hánɡxínɡ", indonesian: "berlayar; navigasi(air dan udara)", category: "HSK5A Lesson 3", example: "船只在海上航行。" },
+  { id: "088", hanzi: "积蓄", pinyin: "jīxù", indonesian: "simpanan, tabungan,menghimpun", category: "HSK5A Lesson 3", example: "他把钱积蓄起来。" },
+  { id: "089", hanzi: "二手", pinyin: "èr shǒu", indonesian: "tangan kedua", category: "HSK5A Lesson 3", example: "我买了一辆二手车。" },
+  { id: "090", hanzi: "彩虹", pinyin: "cǎihónɡ", indonesian: "pelangi", category: "HSK5A Lesson 3", example: "雨后出现了彩虹。" },
+  { id: "091", hanzi: "包括", pinyin: "bāokuò", indonesian: "termasuk", category: "HSK5A Lesson 3", example: "课程费用包括教材。" },
+  { id: "092", hanzi: "疯", pinyin: "fēnɡ", indonesian: "gila", category: "HSK5A Lesson 3", example: "他像疯了一样跑起来。" },
+  { id: "093", hanzi: "辞职", pinyin: "cízhí", indonesian: "meletakkan jabatan", category: "HSK5A Lesson 3", example: "他决定辞职去旅行。" },
+  { id: "094", hanzi: "驾驶", pinyin: "jiàshǐ", indonesian: "mengendarai", category: "HSK5A Lesson 3", example: "他驾驶汽车去上班。" },
+  { id: "095", hanzi: "轮流", pinyin: "lúnliú", indonesian: "bergiliran", category: "HSK5A Lesson 3", example: "大家轮流做饭。" },
+  { id: "096", hanzi: "钓", pinyin: "diào", indonesian: "memancing (ikan)", category: "HSK5A Lesson 3", example: "周末他去河边钓鱼。" },
+  { id: "097", hanzi: "顿", pinyin: "dùn", indonesian: "satuan utk makanan", category: "HSK5A Lesson 3", example: "我们吃了两顿饭。" },
+  { id: "098", hanzi: "海鲜", pinyin: "hǎixiān", indonesian: "hidangan laut", category: "HSK5A Lesson 3", example: "餐厅的海鲜很新鲜。" },
+  { id: "099", hanzi: "傍晚", pinyin: "bànɡwǎn", indonesian: "senja", category: "HSK5A Lesson 3", example: "傍晚的风景很美。" },
+  { id: "100", hanzi: "舒适", pinyin: "shūshì", indonesian: "nyaman", category: "HSK5A Lesson 3", example: "这间房间很舒适。" },
+  { id: "101", hanzi: "干活儿", pinyin: "ɡànhuó ér", indonesian: "bekerja", category: "HSK5A Lesson 3", example: "他每天干活儿很辛苦。" },
+  { id: "102", hanzi: "盼望", pinyin: "pànwànɡ", indonesian: "mengharapkan,menghasratkan", category: "HSK5A Lesson 3", example: "孩子们盼望放假。" },
+  { id: "103", hanzi: "陆地", pinyin: "lùdì", indonesian: "darat", category: "HSK5A Lesson 3", example: "船离开了陆地。" },
+  { id: "104", hanzi: "各自", pinyin: "ɡèzì", indonesian: "diri sendiri, masing2", category: "HSK5A Lesson 3", example: "大家各自回家休息。" },
+  { id: "105", hanzi: "勿", pinyin: "wù", indonesian: "tidak, jangan, tidak boleh", category: "HSK5A Lesson 3", example: "勿随地扔垃圾。" },
+  { id: "106", hanzi: "时刻", pinyin: "shíkè", indonesian: "momen, saat", category: "HSK5A Lesson 3", example: "他时刻准备着。" },
+  { id: "107", hanzi: "着火", pinyin: "zháohuǒ", indonesian: "terbakar", category: "HSK5A Lesson 3", example: "厨房着火了！" },
+  { id: "108", hanzi: "漏", pinyin: "lòu", indonesian: "bocor", category: "HSK5A Lesson 3", example: "水管漏了水。" },
+  { id: "109", hanzi: "雷", pinyin: "léi", indonesian: "petir; geledek", category: "HSK5A Lesson 3", example: "雷声很大。" },
+  { id: "110", hanzi: "随时", pinyin: "suíshí", indonesian: "kapan saja, setiap saat", category: "HSK5A Lesson 3", example: "他随时可以帮忙。" },
+  { id: "111", hanzi: "闪电", pinyin: "shǎndiàn", indonesian: "kilat", category: "HSK5A Lesson 3", example: "闪电划过天空。" },
+  { id: "112", hanzi: "击", pinyin: "jī", indonesian: "memukul, menyerang, menabuh", category: "HSK5A Lesson 3", example: "他用棍子击打鼓。" },
+  { id: "113", hanzi: "拥抱", pinyin: "yōnɡbào", indonesian: "memeluk, merangkul", category: "HSK5A Lesson 3", example: "他们互相拥抱。" },
+  { id: "114", hanzi: "海里", pinyin: "hǎilǐ", indonesian: "mil laut", category: "HSK5A Lesson 3", example: "船在海里航行。" },
+  { id: "115", hanzi: "台阶", pinyin: "táijiē", indonesian: "anak tangga", category: "HSK5A Lesson 3", example: "请小心台阶。" },
+  { id: "116", hanzi: "未来", pinyin: "wèilái", indonesian: "kelak, kemudian", category: "HSK5A Lesson 3", example: "他对未来充满希望。" },
+  { id: "117", hanzi: "太太", pinyin: "tàitài", indonesian: "nyonya, istri", category: "HSK5A Lesson 3", example: "张先生和太太一起出门。" },
+  { id: "118", hanzi: "时代", pinyin: "shídài", indonesian: "zaman, era, masa", category: "HSK5A Lesson 3", example: "这是信息时代。" },
+  { id: "119", hanzi: "翟峰", pinyin: "zhái fēnɡ", indonesian: "nama orang", category: "HSK5A Lesson 3", example: "翟峰是我的朋友。" },
+  { id: "120", hanzi: "澳洲", pinyin: "àozhōu", indonesian: "australia", category: "HSK5A Lesson 3", example: "我计划去澳洲旅游。" },
+  { id: "121", hanzi: "新西兰", pinyin: "xīnxīlán", indonesian: "selandia baru", category: "HSK5A Lesson 3", example: "新西兰的风景很美。" },
+  { id: "122", hanzi: "背", pinyin: "bēi", indonesian: "menggendong", category: "HSK5A Lesson 4", example: "他背着孩子去上学。" },
+  { id: "123", hanzi: "从前", pinyin: "cónɡqián", indonesian: "dahulu kala", category: "HSK5A Lesson 4", example: "从前有一位老爷爷。" },
+  { id: "124", hanzi: "时期", pinyin: "shíqī", indonesian: "periode, masa", category: "HSK5A Lesson 4", example: "那是一个动荡的时期。" },
+  { id: "125", hanzi: "流传", pinyin: "liúchuán", indonesian: "tersebar, tersiar", category: "HSK5A Lesson 4", example: "这个故事在民间流传很久。" },
+  { id: "126", hanzi: "至今", pinyin: "zhìjīn", indonesian: "sampai sekarang", category: "HSK5A Lesson 4", example: "这个习俗至今仍在。" },
+  { id: "127", hanzi: "孝敬", pinyin: "xiào jìnɡ", indonesian: "berbakti & taat kepada ortu", category: "HSK5A Lesson 4", example: "孩子们孝敬父母。" },
+  { id: "128", hanzi: "农民", pinyin: "nónɡmín", indonesian: "petani", category: "HSK5A Lesson 4", example: "农民在田里劳动。" },
+  { id: "129", hanzi: "战争", pinyin: "zhànzhēnɡ", indonesian: "peperangan", category: "HSK5A Lesson 4", example: "战争带来了痛苦。" },
+  { id: "130", hanzi: "满足", pinyin: "mǎnzú", indonesian: "memenuhi, mencukupi", category: "HSK5A Lesson 4", example: "他对生活很满足。" },
+  { id: "131", hanzi: "惭愧", pinyin: "cánkuì", indonesian: "merasa malu", category: "HSK5A Lesson 4", example: "他为自己的错误感到惭愧。" },
+  { id: "132", hanzi: "决心", pinyin: "juéxīn", indonesian: "ketetapan hati, kebulatan tekad", category: "HSK5A Lesson 4", example: "他下定决心学习中文。" },
+  { id: "133", hanzi: "委屈", pinyin: "wěiqū", indonesian: "merasa disalahkan", category: "HSK5A Lesson 4", example: "孩子觉得很委屈。" },
+  { id: "134", hanzi: "打听", pinyin: "dǎtinɡ", indonesian: "mencari tahu", category: "HSK5A Lesson 4", example: "我去打听他的消息。" },
+  { id: "135", hanzi: "主人", pinyin: "zhǔrén", indonesian: "majikan, pemilik", category: "HSK5A Lesson 4", example: "主人正在家里休息。" },
+  { id: "136", hanzi: "结实", pinyin: "jiēshi", indonesian: "kuat dan awet, tahan lama", category: "HSK5A Lesson 4", example: "这把椅子很结实。" },
+  { id: "137", hanzi: "勤奋", pinyin: "qínfèn", indonesian: "rajin, tekun", category: "HSK5A Lesson 4", example: "他是一个勤奋的学生。" },
+  { id: "138", hanzi: "银子", pinyin: "yín zǐ", indonesian: "perak", category: "HSK5A Lesson 4", example: "古代人用银子买东西。" },
+  { id: "139", hanzi: "老实", pinyin: "lǎoshi", indonesian: "jujur, lurus hati", category: "HSK5A Lesson 4", example: "他为人老实。" },
+  { id: "140", hanzi: "镇", pinyin: "zhèn", indonesian: "kota", category: "HSK5A Lesson 4", example: "小镇很安静。" },
+  { id: "141", hanzi: "后背", pinyin: "hòu bèi", indonesian: "belakang tubuh", category: "HSK5A Lesson 4", example: "他背上背着包。" },
+  { id: "142", hanzi: "滑", pinyin: "huá", indonesian: "licin", category: "HSK5A Lesson 4", example: "地面很滑，小心摔倒。" },
+  { id: "143", hanzi: "甩", pinyin: "shuǎi", indonesian: "melemparkan, menghempaskan", category: "HSK5A Lesson 4", example: "他甩掉了旧衣服。" },
+  { id: "144", hanzi: "顶", pinyin: "dǐnɡ", indonesian: "menyongsong, menghadapi", category: "HSK5A Lesson 4", example: "他顶着风走了出去。" },
+  { id: "145", hanzi: "扶", pinyin: "fú", indonesian: "memapah", category: "HSK5A Lesson 4", example: "我扶老人过马路。" },
+  { id: "146", hanzi: "不行", pinyin: "bùxínɡ", indonesian: "tidak sanggup lagi", category: "HSK5A Lesson 4", example: "我累得不行了。" },
+  { id: "147", hanzi: "团员", pinyin: "tuányuán", indonesian: "reuni, berkumpul kembali", category: "HSK5A Lesson 4", example: "节日里，家人团员。" },
+  { id: "148", hanzi: "去世", pinyin: "qùshì", indonesian: "meninggal", category: "HSK5A Lesson 4", example: "他去年去世了。" },
+  { id: "149", hanzi: "国君", pinyin: "ɡuó jūn", indonesian: "raja", category: "HSK5A Lesson 4", example: "古代的国君统治国家。" },
+  { id: "150", hanzi: "本领", pinyin: "běnlǐnɡ", indonesian: "keahlian, kemampuan", category: "HSK5A Lesson 4", example: "他有很强的本领。" },
+  { id: "151", hanzi: "人才", pinyin: "réncái", indonesian: "orang bertalenta", category: "HSK5A Lesson 4", example: "公司需要更多的人才。" },
+  { id: "152", hanzi: "官", pinyin: "ɡuān", indonesian: "pejabat, pemerintahan", category: "HSK5A Lesson 4", example: "官员正在开会。" },
+  { id: "153", hanzi: "物质", pinyin: "wùzhì", indonesian: "benda materi (utk produksi/penghidupan)", category: "HSK5A Lesson 4", example: "生活中不仅需要精神，也需要物质。" },
+  { id: "154", hanzi: "反而", pinyin: "fǎn'ér", indonesian: "sebaliknya, malahan", category: "HSK5A Lesson 4", example: "他不但没高兴，反而生气了。" },
+  { id: "155", hanzi: "诚恳", pinyin: "chénɡkěn", indonesian: "tulus hati", category: "HSK5A Lesson 4", example: "他诚恳地向我道歉。" },
+  { id: "156", hanzi: "成就", pinyin: "chénɡjiù", indonesian: "prestasi, sukses", category: "HSK5A Lesson 4", example: "他在事业上取得了很大成就。" },
+  { id: "157", hanzi: "古代", pinyin: "ɡǔdài", indonesian: "zaman kuno, purbakala", category: "HSK5A Lesson 4", example: "古代的建筑很壮观。" },
+  { id: "158", hanzi: "孝顺", pinyin: "xiào shùn", indonesian: "berbakti & taat kepada ortu", category: "HSK5A Lesson 4", example: "他孝顺父母。" },
+  { id: "159", hanzi: "美德", pinyin: "měidé", indonesian: "kebajikan, budi luhur", category: "HSK5A Lesson 4", example: "诚实是美德之一。" },
+  { id: "160", hanzi: "占", pinyin: "zhàn", indonesian: "menduduki, menempati", category: "HSK5A Lesson 4", example: "这片土地被占用了。" },
+  { id: "161", hanzi: "食物", pinyin: "shíwù", indonesian: "makanan", category: "HSK5A Lesson 4", example: "桌上有很多食物。" },
+  { id: "162", hanzi: "悠久", pinyin: "yōujiǔ", indonesian: "lama, panjang", category: "HSK5A Lesson 5", example: "这座城市历史悠久。" },
+  { id: "163", hanzi: "文字", pinyin: "wénzì", indonesian: "huruf, aksara", category: "HSK5A Lesson 5", example: "汉字是一种古老的文字。" },
+  { id: "164", hanzi: "记载", pinyin: "jìzǎi", indonesian: "mencatat, merekam", category: "HSK5A Lesson 5", example: "史书上记载了这件事。" },
+  { id: "165", hanzi: "形状", pinyin: "xínɡzhuànɡ", indonesian: "bentuk, rupa", category: "HSK5A Lesson 5", example: "这块石头形状奇特。" },
+  { id: "166", hanzi: "描写", pinyin: "miáoxiě", indonesian: "menggambarkan, melukiskan", category: "HSK5A Lesson 5", example: "他用文字描写风景。" },
+  { id: "167", hanzi: "赞美", pinyin: "zàn měi", indonesian: "memuji, memuliakan", category: "HSK5A Lesson 5", example: "人们赞美他的勇气。" },
+  { id: "168", hanzi: "诗", pinyin: "shī", indonesian: "puisi, sajak", category: "HSK5A Lesson 5", example: "他喜欢读唐诗。" },
+  { id: "169", hanzi: "老百姓", pinyin: "lǎobǎixìnɡ", indonesian: "rakyat jelata", category: "HSK5A Lesson 5", example: "老百姓生活安定。" },
+  { id: "170", hanzi: "充满", pinyin: "chōnɡmǎn", indonesian: "mengisi, penuh dengan", category: "HSK5A Lesson 5", example: "房间充满阳光。" },
+  { id: "171", hanzi: "感激", pinyin: "ɡǎnjī", indonesian: "bersyukur", category: "HSK5A Lesson 5", example: "我感激你的帮助。" },
+  { id: "172", hanzi: "从而", pinyin: "cónɡ'ér", indonesian: "dengan demikian", category: "HSK5A Lesson 5", example: "努力学习，从而取得好成绩。" },
+  { id: "173", hanzi: "产生", pinyin: "chǎnshēnɡ", indonesian: "menimbulkan, menghasilkan, mendatangkan", category: "HSK5A Lesson 5", example: "新政策产生了影响。" },
+  { id: "174", hanzi: "传说", pinyin: "chuánshuō", indonesian: "legenda", category: "HSK5A Lesson 5", example: "这座山有很多传说。" },
+  { id: "175", hanzi: "善良", pinyin: "shànliánɡ", indonesian: "baik hati", category: "HSK5A Lesson 5", example: "她是一个善良的人。" },
+  { id: "176", hanzi: "救", pinyin: "jiù", indonesian: "menolong", category: "HSK5A Lesson 5", example: "他救了落水的孩子。" },
+  { id: "177", hanzi: "晕", pinyin: "yūn", indonesian: "pusing, pingsan", category: "HSK5A Lesson 5", example: "他头晕，需要休息。" },
+  { id: "178", hanzi: "龙", pinyin: "lónɡ", indonesian: "naga", category: "HSK5A Lesson 5", example: "龙是中国的象征。" },
+  { id: "179", hanzi: "治疗", pinyin: "zhìliáo", indonesian: "mengobati", category: "HSK5A Lesson 5", example: "医生正在治疗病人。" },
+  { id: "180", hanzi: "玉", pinyin: "yù", indonesian: "giok", category: "HSK5A Lesson 5", example: "这块玉很珍贵。" },
+  { id: "181", hanzi: "壶", pinyin: "hú", indonesian: "teko, ceret", category: "HSK5A Lesson 5", example: "茶壶里装满了茶。" },
+  { id: "182", hanzi: "抢", pinyin: "qiǎnɡ", indonesian: "merampok, merampas", category: "HSK5A Lesson 5", example: "他被人抢了钱包。" },
+  { id: "183", hanzi: "埋", pinyin: "mái", indonesian: "mengubur", category: "HSK5A Lesson 5", example: "他们埋葬了宠物。" },
+  { id: "184", hanzi: "（躲）藏", pinyin: "（duǒ）cánɡ", indonesian: "bersembunyi, menyembunyikan", category: "HSK5A Lesson 5", example: "孩子们在屋子里躲藏。" },
+  { id: "185", hanzi: "如今", pinyin: "rújīn", indonesian: "sekarang ini", category: "HSK5A Lesson 5", example: "如今科技发展很快。" },
+  { id: "186", hanzi: "分布", pinyin: "fēnbù", indonesian: "tersebar", category: "HSK5A Lesson 5", example: "这些植物分布在全国各地。" },
+  { id: "187", hanzi: "天然", pinyin: "tiānrán", indonesian: "natural", category: "HSK5A Lesson 5", example: "这是天然的矿泉水。" },
+  { id: "188", hanzi: "优美", pinyin: "yōuměi", indonesian: "indah, permai", category: "HSK5A Lesson 5", example: "公园景色优美。" },
+  { id: "189", hanzi: "独特", pinyin: "dútè", indonesian: "unik, lain drpd yg lain", category: "HSK5A Lesson 5", example: "他的画风独特。" },
+  { id: "190", hanzi: "反映", pinyin: "fǎnyìnɡ", indonesian: "mencerminkan, merefleksikan", category: "HSK5A Lesson 5", example: "这幅画反映了社会现象。" },
+  { id: "191", hanzi: "珍珠", pinyin: "zhēnzhū", indonesian: "mutiara", category: "HSK5A Lesson 5", example: "她戴着一串珍珠项链。" },
+  { id: "192", hanzi: "形成", pinyin: "xínɡchénɡ", indonesian: "membentuk menjadi", category: "HSK5A Lesson 5", example: "这些山脉形成于亿万年前。" },
+  { id: "193", hanzi: "于", pinyin: "yú", indonesian: "menyatakan waktu, lokasi, dsb) pada, di", category: "HSK5A Lesson 5", example: "他于昨天到达。" },
+  { id: "194", hanzi: "广大", pinyin: "ɡuǎnɡdà", indonesian: "lapang, lebar", category: "HSK5A Lesson 5", example: "广大人民支持改革。" },
+  { id: "195", hanzi: "岩石", pinyin: "yán shí", indonesian: "batu cadas", category: "HSK5A Lesson 5", example: "山上布满岩石。" },
+  { id: "196", hanzi: "亿", pinyin: "yì", indonesian: "100 juta", category: "HSK5A Lesson 5", example: "人口超过十三亿。" },
+  { id: "197", hanzi: "石灰岩", pinyin: "shíhuīyán", indonesian: "batu kapur", category: "HSK5A Lesson 5", example: "这里的山体主要是石灰岩。" },
+  { id: "198", hanzi: "地区", pinyin: "dìqū", indonesian: "kawasan, daerah", category: "HSK5A Lesson 5", example: "这个地区气候温和。" },
+  { id: "199", hanzi: "表面", pinyin: "biǎomiàn", indonesian: "permukaan", category: "HSK5A Lesson 5", example: "水的表面很平静。" },
+  { id: "200", hanzi: "角度", pinyin: "jiǎodù", indonesian: "sudut, segi pandang", category: "HSK5A Lesson 5", example: "从不同角度看问题。" },
+  { id: "201", hanzi: "斜", pinyin: "xié", indonesian: "miring, serong", category: "HSK5A Lesson 5", example: "房顶有点斜。" },
+  { id: "202", hanzi: "为", pinyin: "wéi", indonesian: "menjadi", category: "HSK5A Lesson 5", example: "他为大家服务。" },
+  { id: "203", hanzi: "火成岩", pinyin: "huǒ chénɡ yán", indonesian: "batuan beku", category: "HSK5A Lesson 5", example: "这片区域有火成岩分布。" },
+  { id: "204", hanzi: "碰", pinyin: "pènɡ", indonesian: "membentur, berjumpa", category: "HSK5A Lesson 5", example: "他不小心碰到了桌子。" },
+  { id: "205", hanzi: "挡", pinyin: "dǎnɡ", indonesian: "menahan, memblokir", category: "HSK5A Lesson 5", example: "大树挡住了视线。" },
+  { id: "206", hanzi: "地势", pinyin: "dìshì", indonesian: "topografi", category: "HSK5A Lesson 5", example: "这里地势平坦。" },
+  { id: "207", hanzi: "冲", pinyin: "chōnɡ", indonesian: "menyerbu, menerjang", category: "HSK5A Lesson 5", example: "河水冲刷着河岸。" },
+  { id: "208", hanzi: "除夕", pinyin: "chúxī", indonesian: "malam imlek", category: "HSK5A Lesson 6", example: "除夕晚上全家团聚。" },
+  { id: "209", hanzi: "由来", pinyin: "yóu lai", indonesian: "asal usul", category: "HSK5A Lesson 6", example: "这个习俗有很久的由来。" },
+  { id: "210", hanzi: "农历", pinyin: "nónɡlì", indonesian: "penanggalan imlek", category: "HSK5A Lesson 6", example: "春节按照农历计算。" },
+  { id: "211", hanzi: "守岁", pinyin: "shǒu suì", indonesian: "bergadang pd mlm imlek", category: "HSK5A Lesson 6", example: "孩子们一起守岁迎新年。" },
+  { id: "212", hanzi: "怪物", pinyin: "ɡuàiwù", indonesian: "monster", category: "HSK5A Lesson 6", example: "故事里出现了怪物。" },
+  { id: "213", hanzi: "伤害", pinyin: "shānɡhài", indonesian: "melukai, menyakiti, mencelakai", category: "HSK5A Lesson 6", example: "他不想伤害别人。" },
+  { id: "214", hanzi: "恨", pinyin: "hèn", indonesian: "membenci", category: "HSK5A Lesson 6", example: "他恨那个坏人。" },
+  { id: "215", hanzi: "骨头", pinyin: "ɡǔtóu", indonesian: "tulang", category: "HSK5A Lesson 6", example: "小狗吃骨头。" },
+  { id: "216", hanzi: "无奈", pinyin: "wúnai", indonesian: "apa boleh buat, tdk bs berbuat apa2", category: "HSK5A Lesson 6", example: "事情已经发生，我也无奈。" },
+  { id: "217", hanzi: "英雄", pinyin: "yīnɡxiónɡ", indonesian: "pahlawan", category: "HSK5A Lesson 6", example: "他是人民心中的英雄。" },
+  { id: "218", hanzi: "英俊", pinyin: "yīnɡ jùn", indonesian: "ganteng, cakep", category: "HSK5A Lesson 6", example: "那个男孩很英俊。" },
+  { id: "219", hanzi: "咬", pinyin: "yǎo", indonesian: "menggigit", category: "HSK5A Lesson 6", example: "小猫咬了我的手。" },
+  { id: "220", hanzi: "外公", pinyin: "wàiɡōnɡ", indonesian: "kakek dr pihak ibu", category: "HSK5A Lesson 6", example: "我去外公家玩。" },
+  { id: "221", hanzi: "询问", pinyin: "xúnwèn", indonesian: "menanyakan", category: "HSK5A Lesson 6", example: "他去询问老师问题。" },
+  { id: "222", hanzi: "天真", pinyin: "tiānzhēn", indonesian: "naif, polos", category: "HSK5A Lesson 6", example: "孩子们天真可爱。" },
+  { id: "223", hanzi: "杀", pinyin: "shā", indonesian: "membunuh", category: "HSK5A Lesson 6", example: "猎人杀了一只鹿。" },
+  { id: "224", hanzi: "代替", pinyin: "dàitì", indonesian: "menggantikan", category: "HSK5A Lesson 6", example: "他代替同事去开会。" },
+  { id: "225", hanzi: "除", pinyin: "chú", indonesian: "membasmi", category: "HSK5A Lesson 6", example: "政府努力除污染。" },
+  { id: "226", hanzi: "制造", pinyin: "zhìzào", indonesian: "membuat, memproduksi", category: "HSK5A Lesson 6", example: "工厂制造了许多商品。" },
+  { id: "227", hanzi: "灾害", pinyin: "zāihài", indonesian: "bencana", category: "HSK5A Lesson 6", example: "洪水是一种自然灾害。" },
+  { id: "228", hanzi: "逃", pinyin: "táo", indonesian: "kabur", category: "HSK5A Lesson 6", example: "小偷逃跑了。" },
+  { id: "229", hanzi: "影子", pinyin: "yǐnɡ zǐ", indonesian: "bayangan", category: "HSK5A Lesson 6", example: "树下有一片影子。" },
+  { id: "230", hanzi: "此外", pinyin: "cǐwài", indonesian: "selain itu, kecuali itu", category: "HSK5A Lesson 6", example: "此外，他还会弹钢琴。" },
+  { id: "231", hanzi: "说不定", pinyin: "shuōbùdìnɡ", indonesian: "boleh jadi, barangkali mungkin", category: "HSK5A Lesson 6", example: "明天说不定会下雨。" },
+  { id: "232", hanzi: "熬夜", pinyin: "áo yè", indonesian: "begadang", category: "HSK5A Lesson 6", example: "学生常常熬夜学习。" },
+  { id: "233", hanzi: "赶紧", pinyin: "ɡǎnjǐn", indonesian: "bergegas, lekas", category: "HSK5A Lesson 6", example: "下雨了，我们赶紧回家。" },
+  { id: "234", hanzi: "果然", pinyin: "ɡuǒrán", indonesian: "ternyata, tidak salah dugaan", category: "HSK5A Lesson 6", example: "他果然来了。" },
+  { id: "235", hanzi: "姑娘", pinyin: "gūnianɡ", indonesian: "gadis, nona", category: "HSK5A Lesson 6", example: "小姑娘在花园里玩。" },
+  { id: "236", hanzi: "锅", pinyin: "ɡuō", indonesian: "wajan, kuali", category: "HSK5A Lesson 6", example: "妈妈在锅里煮饭。" },
+  { id: "237", hanzi: "盆子", pinyin: "pén zǐ", indonesian: "pot, baskom", category: "HSK5A Lesson 6", example: "他把衣服放在盆子里洗。" },
+  { id: "238", hanzi: "整个", pinyin: "zhěnɡɡè", indonesian: "seluruh, segenap", category: "HSK5A Lesson 6", example: "整个班级都来了。" },
+  { id: "239", hanzi: "吓", pinyin: "xià", indonesian: "menakuti, menggertak", category: "HSK5A Lesson 6", example: "鬼故事吓到了孩子们。" },
+  { id: "240", hanzi: "似的", pinyin: "shìde", indonesian: "seperti, serupa", category: "HSK5A Lesson 6", example: "他高兴得跳起来似的。" },
+  { id: "241", hanzi: "追", pinyin: "zhuī", indonesian: "mengejar, menyusul", category: "HSK5A Lesson 6", example: "警察追小偷。" },
+  { id: "242", hanzi: "箭", pinyin: "jiàn", indonesian: "anak panah", category: "HSK5A Lesson 6", example: "弓箭比赛开始了。" },
+  { id: "243", hanzi: "射（击）", pinyin: "shè （jī ）", indonesian: "menembak", category: "HSK5A Lesson 6", example: "他射箭很准。" },
+  { id: "244", hanzi: "纷纷", pinyin: "fēnfēn", indonesian: "berduyun2", category: "HSK5A Lesson 6", example: "人们纷纷前来观看。" },
+  { id: "245", hanzi: "表达", pinyin: "biǎodá", indonesian: "menyatakan, mengungkapkan", category: "HSK5A Lesson 6", example: "他用画表达思想。" },
+  { id: "246", hanzi: "意义", pinyin: "yìyì", indonesian: "arti, makna", category: "HSK5A Lesson 6", example: "这幅画很有意义。" },
+  { id: "247", hanzi: "鞭炮", pinyin: "biānpào", indonesian: "petasan", category: "HSK5A Lesson 6", example: "新年放鞭炮很热闹。" },
+  { id: "248", hanzi: "风俗", pinyin: "fēnɡsú", indonesian: "adat istiadat, kebiasaan", category: "HSK5A Lesson 6", example: "各地的风俗不同。" },
+  { id: "249", hanzi: "成语", pinyin: "chénɡyǔ", indonesian: "peribahasa", category: "HSK5A Lesson 7", example: "他喜欢学习成语。" },
+  { id: "250", hanzi: "则", pinyin: "zé", indonesian: "satuan u/bab/cuplikan artikel", category: "HSK5A Lesson 7", example: "每一则新闻都有标题。" },
+  { id: "251", hanzi: "盲人", pinyin: "mánɡrén", indonesian: "orang buta", category: "HSK5A Lesson 7", example: "盲人正在过马路。" },
+  { id: "252", hanzi: "摸", pinyin: "mō", indonesian: "mengusap", category: "HSK5A Lesson 7", example: "他用手摸了摸桌子。" },
+  { id: "253", hanzi: "大象", pinyin: "dà xiànɡ", indonesian: "gajah", category: "HSK5A Lesson 7", example: "动物园里有大象。" },
+  { id: "254", hanzi: "智慧", pinyin: "zhìhuì", indonesian: "kepintaran,kecerdasan", category: "HSK5A Lesson 7", example: "他的智慧令人钦佩。" },
+  { id: "255", hanzi: "士兵", pinyin: "shìbīnɡ", indonesian: "tentara", category: "HSK5A Lesson 7", example: "士兵在操场训练。" },
+  { id: "256", hanzi: "瞎", pinyin: "xiā", indonesian: "buta,tuna netra,sembarangan", category: "HSK5A Lesson 7", example: "不要瞎猜答案。" },
+  { id: "257", hanzi: "分别", pinyin: "fēnbié", indonesian: "membedakan", category: "HSK5A Lesson 7", example: "我们要学会分别重要和次要问题。" },
+  { id: "258", hanzi: "寻找", pinyin: "xúnzhǎo", indonesian: "mencari", category: "HSK5A Lesson 7", example: "他在寻找工作机会。" },
+  { id: "259", hanzi: "牙齿", pinyin: "yáchǐ", indonesian: "gigi", category: "HSK5A Lesson 7", example: "刷牙有助于保护牙齿。" },
+  { id: "260", hanzi: "胡说", pinyin: "húshuō", indonesian: "omong kosong", category: "HSK5A Lesson 7", example: "别胡说，他没做那件事。" },
+  { id: "261", hanzi: "尾巴", pinyin: "wěiba", indonesian: "ekor", category: "HSK5A Lesson 7", example: "狗摇着尾巴。" },
+  { id: "262", hanzi: "绳子", pinyin: "shénɡzi", indonesian: "tali", category: "HSK5A Lesson 7", example: "他用绳子系住行李。" },
+  { id: "263", hanzi: "平", pinyin: "pínɡ", indonesian: "rata,datar", category: "HSK5A Lesson 7", example: "这条路很平。" },
+  { id: "264", hanzi: "墙", pinyin: "qiánɡ", indonesian: "tembok", category: "HSK5A Lesson 7", example: "墙上挂着一幅画。" },
+  { id: "265", hanzi: "扇子", pinyin: "shàn zǐ", indonesian: "kipas", category: "HSK5A Lesson 7", example: "她手里拿着扇子。" },
+  { id: "266", hanzi: "片面", pinyin: "piànmiàn", indonesian: "sepihak,berat sebelah", category: "HSK5A Lesson 7", example: "这个观点有些片面。" },
+  { id: "267", hanzi: "结论", pinyin: "jiélùn", indonesian: "kesimpulan", category: "HSK5A Lesson 7", example: "我们得出一个结论。" },
+  { id: "268", hanzi: "精诚所至，金石为开", pinyin: "jīnɡchénɡ-suǒzhì ，jīnshí-wèikāi", indonesian: "tidak ada kesulitan yang tidak bisa dihadapi jika kita fokus pada pikiran", category: "HSK5A Lesson 7", example: "精诚所至，金石为开，努力就会成功。" },
+  { id: "269", hanzi: "将军", pinyin: "jiānɡjūn", indonesian: "jenderal", category: "HSK5A Lesson 7", example: "将军带领士兵作战。" },
+  { id: "270", hanzi: "善于", pinyin: "shànyú", indonesian: "pandai,mahir", category: "HSK5A Lesson 7", example: "他善于解决问题。" },
+  { id: "271", hanzi: "称", pinyin: "chēnɡ", indonesian: "menyebut,memanggil", category: "HSK5A Lesson 7", example: "大家称他为老师。" },
+  { id: "272", hanzi: "打猎", pinyin: "dǎliè", indonesian: "berburu", category: "HSK5A Lesson 7", example: "他在森林里打猎。" },
+  { id: "273", hanzi: "忽然", pinyin: "hūrán", indonesian: "tiba-tiba", category: "HSK5A Lesson 7", example: "他忽然出现了。" },
+  { id: "274", hanzi: "蹲", pinyin: "dūn", indonesian: "jongkok", category: "HSK5A Lesson 7", example: "孩子蹲在地上玩泥巴。" },
+  { id: "275", hanzi: "摇", pinyin: "yáo", indonesian: "menggoyangkan", category: "HSK5A Lesson 7", example: "他摇了摇头。" },
+  { id: "276", hanzi: "不要紧", pinyin: "bùyàojǐn", indonesian: "tidak perlu kuatir", category: "HSK5A Lesson 7", example: "没关系，不要紧。" },
+  { id: "277", hanzi: "支", pinyin: "zhī", indonesian: "satuan u/objek yg panjang,kecil dan kaku", category: "HSK5A Lesson 7", example: "一支笔放在桌上。" },
+  { id: "278", hanzi: "摆", pinyin: "bǎi", indonesian: "meletakkan,menata", category: "HSK5A Lesson 7", example: "他把书摆整齐了。" },
+  { id: "279", hanzi: "姿势", pinyin: "zīshì", indonesian: "gaya,pose", category: "HSK5A Lesson 7", example: "她的姿势很优美。" },
+  { id: "280", hanzi: "全神贯注", pinyin: "quánshén-ɡuànzhù", indonesian: "memusatkan segenap perhatian", category: "HSK5A Lesson 7", example: "他全神贯注地听讲。" },
+  { id: "281", hanzi: "尽力", pinyin: "jìnlì", indonesian: "sepenuhnya,sebisanya", category: "HSK5A Lesson 7", example: "我们要尽力而为。" },
+  { id: "282", hanzi: "反应", pinyin: "fǎnyīnɡ", indonesian: "reaksi,tanggapan", category: "HSK5A Lesson 7", example: "他的反应很快。" },
+  { id: "283", hanzi: "确定", pinyin: "quèdìnɡ", indonesian: "menetapkan,menentukan", category: "HSK5A Lesson 7", example: "他们确定了日期。" },
+  { id: "284", hanzi: "石头", pinyin: "shítou", indonesian: "batu", category: "HSK5A Lesson 7", example: "河里有很多石头。" },
+  { id: "285", hanzi: "连续", pinyin: "liánxù", indonesian: "berturut2,terus menerus", category: "HSK5A Lesson 7", example: "他连续工作了三天。" },
+  { id: "286", hanzi: "根", pinyin: "ɡēn", indonesian: "akar", category: "HSK5A Lesson 7", example: "树根很深。" },
+  { id: "287", hanzi: "碎", pinyin: "suì", indonesian: "pecah,hancur", category: "HSK5A Lesson 7", example: "玻璃掉下来碎了。" },
+  { id: "288", hanzi: "杆", pinyin: "ɡǎn", indonesian: "tangkai,batang", category: "HSK5A Lesson 7", example: "旗杆很高。" },
+  { id: "289", hanzi: "哎", pinyin: "āi", indonesian: "menyatakan kaget/ketidakpuasan", category: "HSK5A Lesson 7", example: "哎，你怎么又迟到了？" },
+  { id: "290", hanzi: "唉", pinyin: "ài", indonesian: "sanggahan/persetujuan/pengakuan,desahan", category: "HSK5A Lesson 7", example: "唉，这事没办法了。" },
+  { id: "291", hanzi: "金属", pinyin: "jīnshǔ", indonesian: "logam,metal", category: "HSK5A Lesson 7", example: "这是一种金属材料。" },
+  { id: "292", hanzi: "硬", pinyin: "yìnɡ", indonesian: "keras,teguh", category: "HSK5A Lesson 7", example: "这块石头很硬。" },
+  { id: "293", hanzi: "便", pinyin: "biàn", indonesian: "segera", category: "HSK5A Lesson 7", example: "你来了，他便开始工作。" },
+  { id: "294", hanzi: "朝三暮四", pinyin: "zhāosān-mùsì", indonesian: "berkata 3 dipagi hari dan 4 dimalam hari (menggambarkan orang yang tidak konsisten)", category: "HSK5A Lesson 8", example: "他总是朝三暮四，难以信任。" },
+  { id: "295", hanzi: "词汇", pinyin: "cíhuì", indonesian: "kosakata", category: "HSK5A Lesson 8", example: "每天记一些新词汇。" },
+  { id: "296", hanzi: "固定", pinyin: "ɡùdìnɡ", indonesian: "tetap, menetapkan", category: "HSK5A Lesson 8", example: "他有固定的作息时间。" },
+  { id: "297", hanzi: "结构", pinyin: "jiéɡòu", indonesian: "struktur, susunan, komposisi", category: "HSK5A Lesson 8", example: "文章的结构很清楚。" },
+  { id: "298", hanzi: "整体", pinyin: "zhěnɡtǐ", indonesian: "keseluruhan", category: "HSK5A Lesson 8", example: "我们要考虑整体情况。" },
+  { id: "299", hanzi: "综合", pinyin: "zōnɡhé", indonesian: "terpadu, komperhensif", category: "HSK5A Lesson 8", example: "综合分析问题。" },
+  { id: "300", hanzi: "完整", pinyin: "wánzhěnɡ", indonesian: "utuh, komplit, lengkap", category: "HSK5A Lesson 8", example: "报告内容完整。" },
+  { id: "301", hanzi: "哲学家", pinyin: "zhéxuéjiā", indonesian: "filsuf", category: "HSK5A Lesson 8", example: "孔子是伟大的哲学家。" },
+  { id: "302", hanzi: "寓言", pinyin: "yù yán", indonesian: "fabel", category: "HSK5A Lesson 8", example: "《伊索寓言》很有趣。" },
+  { id: "303", hanzi: "喂养", pinyin: "wèiyǎnɡ", indonesian: "memelihara", category: "HSK5A Lesson 8", example: "他们在喂养小动物。" },
+  { id: "304", hanzi: "群", pinyin: "qún", indonesian: "kawanan", category: "HSK5A Lesson 8", example: "一群孩子在公园玩。" },
+  { id: "305", hanzi: "猴子", pinyin: "hóuzi", indonesian: "monyet", category: "HSK5A Lesson 8", example: "动物园里有猴子。" },
+  { id: "306", hanzi: "宠物", pinyin: "chǒnɡ wù", indonesian: "binatang peliharaan", category: "HSK5A Lesson 8", example: "我家有一只宠物狗。" },
+  { id: "307", hanzi: "相处", pinyin: "xiānɡchǔ", indonesian: "saling bergaul", category: "HSK5A Lesson 8", example: "他们相处得很好。" },
+  { id: "308", hanzi: "彼此", pinyin: "bǐcǐ", indonesian: "kedua belah pihak", category: "HSK5A Lesson 8", example: "朋友之间要彼此信任。" },
+  { id: "309", hanzi: "表情", pinyin: "biǎoqínɡ", indonesian: "ekspresi, mimik", category: "HSK5A Lesson 8", example: "他的表情很丰富。" },
+  { id: "310", hanzi: "行为", pinyin: "xínɡwéi", indonesian: "kelakuan", category: "HSK5A Lesson 8", example: "他的行为很端正。" },
+  { id: "311", hanzi: "对方", pinyin: "duìfānɡ", indonesian: "pihak lawan", category: "HSK5A Lesson 8", example: "双方都尊重对方。" },
+  { id: "312", hanzi: "蔬菜", pinyin: "shūcài", indonesian: "sayur mayur", category: "HSK5A Lesson 8", example: "每天吃蔬菜有益健康。" },
+  { id: "313", hanzi: "粮食", pinyin: "liánɡshi", indonesian: "bahan pangan", category: "HSK5A Lesson 8", example: "农民收获了很多粮食。" },
+  { id: "314", hanzi: "家庭", pinyin: "jiātínɡ", indonesian: "rumah tangga", category: "HSK5A Lesson 8", example: "家庭是温暖的港湾。" },
+  { id: "315", hanzi: "财产", pinyin: "cáichǎn", indonesian: "kekayaan", category: "HSK5A Lesson 8", example: "他继承了父母的财产。" },
+  { id: "316", hanzi: "消费", pinyin: "xiāofèi", indonesian: "konsumsi", category: "HSK5A Lesson 8", example: "合理消费很重要。" },
+  { id: "317", hanzi: "节省", pinyin: "jiéshěnɡ", indonesian: "menghemat", category: "HSK5A Lesson 8", example: "我们要节省用水。" },
+  { id: "318", hanzi: "限制", pinyin: "xiànzhì", indonesian: "membatasi", category: "HSK5A Lesson 8", example: "法律限制了某些行为。" },
+  { id: "319", hanzi: "猪", pinyin: "zhū", indonesian: "babi", category: "HSK5A Lesson 8", example: "农场里养了几头猪。" },
+  { id: "320", hanzi: "调皮", pinyin: "tiáopí", indonesian: "nakal, tdk mau menurut", category: "HSK5A Lesson 8", example: "孩子很调皮。" },
+  { id: "321", hanzi: "淘气", pinyin: "táoqì", indonesian: "nakal, tidak mau menurut/menjadi marah", category: "HSK5A Lesson 8", example: "他总是很淘气。" },
+  { id: "322", hanzi: "橡子", pinyin: "xìnɡ zǐ", indonesian: "pohon karet", category: "HSK5A Lesson 8", example: "橡子树长得很高。" },
+  { id: "323", hanzi: "果实", pinyin: "ɡuǒshí", indonesian: "buah", category: "HSK5A Lesson 8", example: "树上结满了果实。" },
+  { id: "324", hanzi: "不足", pinyin: "bùzú", indonesian: "tidak cukup, kurang", category: "HSK5A Lesson 8", example: "经验不足需要学习。" },
+  { id: "325", hanzi: "倒", pinyin: "dào", indonesian: "menyatakan hal sebaliknya dari yang didapat", category: "HSK5A Lesson 8", example: "他倒不介意别人意见。" },
+  { id: "326", hanzi: "馒头", pinyin: "mántóu", indonesian: "mantou", category: "HSK5A Lesson 8", example: "早餐吃了两个馒头。" },
+  { id: "327", hanzi: "颗", pinyin: "kē", indonesian: "satuan untuk butir", category: "HSK5A Lesson 8", example: "一颗糖掉了。" },
+  { id: "328", hanzi: "似乎", pinyin: "sìhu", indonesian: "seolah2, rupa2nya, nampaknya spt", category: "HSK5A Lesson 8", example: "他似乎很高兴。" },
+  { id: "329", hanzi: "吃亏", pinyin: "chīkuī", indonesian: "rugi, menderita kerugian", category: "HSK5A Lesson 8", example: "做事不要怕吃亏。" },
+  { id: "330", hanzi: "方式", pinyin: "fānɡshì", indonesian: "pola, cara, gaya", category: "HSK5A Lesson 8", example: "学习方式因人而异。" },
+  { id: "331", hanzi: "安慰", pinyin: "ānwèi", indonesian: "menghibur", category: "HSK5A Lesson 8", example: "朋友安慰我不要难过。" },
+  { id: "332", hanzi: "要不", pinyin: "yào bù", indonesian: "kalau tidak", category: "HSK5A Lesson 8", example: "要不我们明天再去？" },
+  { id: "333", hanzi: "显得", pinyin: "xiǎn de", indonesian: "kelihatannya, nampaknya", category: "HSK5A Lesson 8", example: "他显得很累。" },
+  { id: "334", hanzi: "格外", pinyin: "ɡéwài", indonesian: "teristimewa, luar biasa", category: "HSK5A Lesson 8", example: "今天的天气格外好。" },
+  { id: "335", hanzi: "情景", pinyin: "qínɡjǐnɡ", indonesian: "keadaan, suasana", category: "HSK5A Lesson 8", example: "这个情景令人难忘。" },
+  { id: "336", hanzi: "哈", pinyin: "hā", indonesian: "suara gelak tawa", category: "HSK5A Lesson 8", example: "大家哈哈大笑。" },
+  { id: "337", hanzi: "表现", pinyin: "biǎoxiàn", indonesian: "menunjukkan, memperlihatkan, manifestasi", category: "HSK5A Lesson 9", example: "他的工作表现非常出色。" },
+  { id: "338", hanzi: "突出", pinyin: "tūchū", indonesian: "mencuat, mencolok, menonjol", category: "HSK5A Lesson 9", example: "他的优点非常突出。" },
+  { id: "339", hanzi: "文学家", pinyin: "wénxuéjiā", indonesian: "sastrawan", category: "HSK5A Lesson 9", example: "鲁迅是著名的文学家。" },
+  { id: "340", hanzi: "算", pinyin: "suàn", indonesian: "menganggap sebagai, dihitung sebagai", category: "HSK5A Lesson 9", example: "这次考试算成功吗？" },
+  { id: "341", hanzi: "地道", pinyin: "dìdào", indonesian: "asli / murni / sejati", category: "HSK5A Lesson 9", example: "这是地道的北京菜。" },
+  { id: "342", hanzi: "行家", pinyin: "hangjia", indonesian: "ahli", category: "HSK5A Lesson 9", example: "他是茶叶的行家。" },
+  { id: "343", hanzi: "亲自", pinyin: "qīnzì", indonesian: "sendiri", category: "HSK5A Lesson 9", example: "他亲自来参加会议。" },
+  { id: "344", hanzi: "见解", pinyin: "jiànjiě", indonesian: "pandangan, opini, pendapat", category: "HSK5A Lesson 9", example: "老师对这个问题有独特的见解。" },
+  { id: "345", hanzi: "近代", pinyin: "jìndài", indonesian: "zaman modern", category: "HSK5A Lesson 9", example: "近代史很有趣。" },
+  { id: "346", hanzi: "时尚", pinyin: "shíshànɡ", indonesian: "fashion", category: "HSK5A Lesson 9", example: "她很关注时尚。" },
+  { id: "347", hanzi: "写作", pinyin: "xiězuò", indonesian: "mengarang", category: "HSK5A Lesson 9", example: "他喜欢写作小说。" },
+  { id: "348", hanzi: "点心", pinyin: "diǎnxin", indonesian: "dimsum", category: "HSK5A Lesson 9", example: "早上喝茶配点心很好。" },
+  { id: "349", hanzi: "作为", pinyin: "zuòwéi", indonesian: "selaku, sebagai", category: "HSK5A Lesson 9", example: "他作为代表发言。" },
+  { id: "350", hanzi: "学问", pinyin: "xuéwen", indonesian: "pengetahuan, ilmu", category: "HSK5A Lesson 9", example: "他学问很渊博。" },
+  { id: "351", hanzi: "讲究", pinyin: "jiǎnɡjiu", indonesian: "memperlihatkan, mementingkan, indah, necis", category: "HSK5A Lesson 9", example: "他生活很讲究。" },
+  { id: "352", hanzi: "平均", pinyin: "pínɡjūn", indonesian: "rata2", category: "HSK5A Lesson 9", example: "每人平均分得两本书。" },
+  { id: "353", hanzi: "胡同", pinyin: "hútonɡ", indonesian: "gang, lorong", category: "HSK5A Lesson 9", example: "北京的胡同很有特色。" },
+  { id: "354", hanzi: "位于", pinyin: "wèiyú", indonesian: "terletak di", category: "HSK5A Lesson 9", example: "学校位于市中心。" },
+  { id: "355", hanzi: "首", pinyin: "shǒu", indonesian: "kepala, yg pertama", category: "HSK5A Lesson 9", example: "这首歌很好听。" },
+  { id: "356", hanzi: "豪华", pinyin: "háohuá", indonesian: "mewah", category: "HSK5A Lesson 9", example: "他们住在豪华的酒店。" },
+  { id: "357", hanzi: "光临", pinyin: "ɡuānɡlín", indonesian: "kehadiran, kedatangan(tamu)", category: "HSK5A Lesson 9", example: "欢迎光临本店！" },
+  { id: "358", hanzi: "交际", pinyin: "jiāojì", indonesian: "pergaulan, komunitas", category: "HSK5A Lesson 9", example: "他很擅长交际。" },
+  { id: "359", hanzi: "大方", pinyin: "dàfānɡ", indonesian: "murah hati", category: "HSK5A Lesson 9", example: "她待人很大方。" },
+  { id: "360", hanzi: "好客", pinyin: "hàokè", indonesian: "suka menerima tamu", category: "HSK5A Lesson 9", example: "他们家非常好客。" },
+  { id: "361", hanzi: "呼朋唤友", pinyin: "hūpénɡ-huànyǒu", indonesian: "menghimpun teman2 berkumpul", category: "HSK5A Lesson 9", example: "他常常呼朋唤友来家里玩。" },
+  { id: "362", hanzi: "招待", pinyin: "zhāodài", indonesian: "melayani, menerima", category: "HSK5A Lesson 9", example: "酒店会招待客人。" },
+  { id: "363", hanzi: "高档", pinyin: "ɡāodànɡ", indonesian: "kualitas tinggi", category: "HSK5A Lesson 9", example: "这是一家高档餐厅。" },
+  { id: "364", hanzi: "胃口", pinyin: "wèikǒu", indonesian: "selera, nafsu makan", category: "HSK5A Lesson 9", example: "他胃口很好。" },
+  { id: "365", hanzi: "明明", pinyin: "mínɡmínɡ", indonesian: "jelas2, tak pelak lagi", category: "HSK5A Lesson 9", example: "明明是他做的，为什么不承认？" },
+  { id: "366", hanzi: "胃", pinyin: "wèi", indonesian: "lambung", category: "HSK5A Lesson 9", example: "他胃不太好。" },
+  { id: "367", hanzi: "戒", pinyin: "jiè", indonesian: "membuang kebiasaan", category: "HSK5A Lesson 9", example: "他戒烟已经一年了。" },
+  { id: "368", hanzi: "保存", pinyin: "bǎocún", indonesian: "menyimpan dan mempertahankan", category: "HSK5A Lesson 9", example: "请妥善保存文件。" },
+  { id: "369", hanzi: "资料", pinyin: "zīliào", indonesian: "data, bahan", category: "HSK5A Lesson 9", example: "他收集了很多资料。" },
+  { id: "370", hanzi: "曾经", pinyin: "cénɡjīnɡ", indonesian: "pernah", category: "HSK5A Lesson 9", example: "我曾经去过上海。" },
+  { id: "371", hanzi: "形容", pinyin: "xínɡ rónɡ", indonesian: "deskripsi, melukiskan, menggambarkan", category: "HSK5A Lesson 9", example: "他用语言形容美景。" },
+  { id: "372", hanzi: "朦胧", pinyin: "ménɡlónɡ", indonesian: "setengah tidur", category: "HSK5A Lesson 9", example: "天色朦胧，适合散步。" },
+  { id: "373", hanzi: "悠悠", pinyin: "yōu yōu", indonesian: "santai2, tenang2", category: "HSK5A Lesson 9", example: "他悠悠地走在小路上。" },
+  { id: "374", hanzi: "形象", pinyin: "xínɡxiànɡ", indonesian: "citra, figur", category: "HSK5A Lesson 9", example: "他在大家心目中的形象很好。" },
+  { id: "375", hanzi: "争论", pinyin: "zhēnɡlùn", indonesian: "perdebatan", category: "HSK5A Lesson 10", example: "他们为这个问题争论了很久。" },
+  { id: "376", hanzi: "奇迹", pinyin: "qíjì", indonesian: "keajaiban", category: "HSK5A Lesson 10", example: "这是人类创造的奇迹。" },
+  { id: "377", hanzi: "围绕", pinyin: "wéirào", indonesian: "mengelilingi; mengitari", category: "HSK5A Lesson 10", example: "讨论围绕着新政策展开。" },
+  { id: "378", hanzi: "奔跑", pinyin: "bēnpǎo", indonesian: "berlari cepat", category: "HSK5A Lesson 10", example: "孩子们在操场上奔跑。" },
+  { id: "379", hanzi: "蹄子", pinyin: "tí zǐ", indonesian: "kuku/tapal (kuda,sapi)", category: "HSK5A Lesson 10", example: "马的蹄子很坚硬。" },
+  { id: "380", hanzi: "辩论", pinyin: "biànlùn", indonesian: "berdebat", category: "HSK5A Lesson 10", example: "学生们在课堂上辩论。" },
+  { id: "381", hanzi: "青蛙", pinyin: "qīnɡ wā", indonesian: "kodok", category: "HSK5A Lesson 10", example: "池塘里有很多青蛙。" },
+  { id: "382", hanzi: "啦", pinyin: "lā", indonesian: "gol.bunyi 了,啊", category: "HSK5A Lesson 10", example: "快点啦，我们要出发了！" },
+  { id: "383", hanzi: "始终", pinyin: "shǐzhōnɡ", indonesian: "dari awal sampai akhir", category: "HSK5A Lesson 10", example: "他始终坚持自己的信念。" },
+  { id: "384", hanzi: "脖子", pinyin: "bózi", indonesian: "leher", category: "HSK5A Lesson 10", example: "他脖子疼，需要休息。" },
+  { id: "385", hanzi: "说服", pinyin: "shuōfú", indonesian: "meyakinkan", category: "HSK5A Lesson 10", example: "他终于说服了朋友一起去旅行。" },
+  { id: "386", hanzi: "摄影师", pinyin: "shèyǐnɡshī", indonesian: "fotografer", category: "HSK5A Lesson 10", example: "这位摄影师拍的照片很美。" },
+  { id: "387", hanzi: "毕竟", pinyin: "bìjìnɡ", indonesian: "bagaimanapun juga", category: "HSK5A Lesson 10", example: "毕竟他是我们的老师，我们应该尊重他。" },
+  { id: "388", hanzi: "操场", pinyin: "cāochǎnɡ", indonesian: "lap.olahraga", category: "HSK5A Lesson 10", example: "孩子们在操场上玩耍。" },
+  { id: "389", hanzi: "洞", pinyin: "dònɡ", indonesian: "lubang", category: "HSK5A Lesson 10", example: "小兔子躲进了洞里。" },
+  { id: "390", hanzi: "插", pinyin: "chā", indonesian: "mamasukkan/menyisipkan", category: "HSK5A Lesson 10", example: "他把书插进书架里。" },
+  { id: "391", hanzi: "棍", pinyin: "ɡùn", indonesian: "tongkat/pentung", category: "HSK5A Lesson 10", example: "士兵手里拿着棍子。" },
+  { id: "392", hanzi: "系", pinyin: "jì", indonesian: "mengikat/mengancingkan", category: "HSK5A Lesson 10", example: "请把鞋带系好。" },
+  { id: "393", hanzi: "匹", pinyin: "pǐ", indonesian: "satuan kuda", category: "HSK5A Lesson 10", example: "农场里有三匹马。" },
+  { id: "394", hanzi: "拦", pinyin: "lán", indonesian: "menghalangi/menahan/mencegah", category: "HSK5A Lesson 10", example: "他拦住了去路的人。" },
+  { id: "395", hanzi: "拍", pinyin: "pāi", indonesian: "memotret (foto)/mengambil (video)", category: "HSK5A Lesson 10", example: "摄影师在拍照片。" },
+  { id: "396", hanzi: "差距", pinyin: "chājù", indonesian: "kesenjangan", category: "HSK5A Lesson 10", example: "城乡差距仍然存在。" },
+  { id: "397", hanzi: "显示", pinyin: "xiǎnshì", indonesian: "memperlihatkan/mendemonstrasikan", category: "HSK5A Lesson 10", example: "数据显示了问题的严重性。" },
+  { id: "398", hanzi: "意识", pinyin: "yìshi", indonesian: "kesadaran/menyadari", category: "HSK5A Lesson 10", example: "他有环保意识。" },
+  { id: "399", hanzi: "艰苦", pinyin: "jiānkǔ", indonesian: "susah dan berat", category: "HSK5A Lesson 10", example: "他们经历了艰苦的训练。" },
+  { id: "400", hanzi: "试验", pinyin: "shíyàn", indonesian: "percobaan/eksperimen", category: "HSK5A Lesson 10", example: "科学家在做试验。" },
+  { id: "401", hanzi: "逐渐", pinyin: "zhújiàn", indonesian: "berangsur-angsur", category: "HSK5A Lesson 10", example: "天气逐渐变冷。" },
+  { id: "402", hanzi: "改进", pinyin: "ɡǎijìn", indonesian: "memajukan/memperbaiki", category: "HSK5A Lesson 10", example: "他们不断改进产品。" },
+  { id: "403", hanzi: "成熟", pinyin: "chénɡshú", indonesian: "masak/matang", category: "HSK5A Lesson 10", example: "水果已经成熟了。" },
+  { id: "404", hanzi: "兄弟", pinyin: "xiōnɡdì", indonesian: "kakak beradik", category: "HSK5A Lesson 10", example: "他们是亲兄弟。" },
+  { id: "405", hanzi: "播放", pinyin: "bōfànɡ", indonesian: "menayangkan (musik/video)", category: "HSK5A Lesson 10", example: "电台正在播放音乐。" },
+  { id: "406", hanzi: "纪念", pinyin: "jìniàn", indonesian: "memperingati", category: "HSK5A Lesson 10", example: "他们建了纪念碑。" },
+  { id: "407", hanzi: "导演", pinyin: "dǎoyǎn", indonesian: "sutradara", category: "HSK5A Lesson 10", example: "他是一位著名导演。" },
+  { id: "408", hanzi: "瞬间", pinyin: "shùnjiān", indonesian: "sekejap", category: "HSK5A Lesson 10", example: "这一瞬间让我难忘。" },
+  { id: "409", hanzi: "请求", pinyin: "qǐnɡqiú", indonesian: "permohonan", category: "HSK5A Lesson 10", example: "他提出了请求。" },
+  { id: "410", hanzi: "或许", pinyin: "huòxǔ", indonesian: "barangkali/boleh jadi", category: "HSK5A Lesson 10", example: "或许明天会下雨。" },
+  { id: "411", hanzi: "重大", pinyin: "zhònɡdà", indonesian: "besar dan penting", category: "HSK5A Lesson 10", example: "这是一个重大决定。" },
+  { id: "412", hanzi: "闹钟", pinyin: "nàozhōnɡ", indonesian: "jam weker", category: "HSK5A Lesson 11", example: "我每天早上七点被闹钟叫醒。" },
+  { id: "413", hanzi: "危害", pinyin: "wēihài", indonesian: "membahayakan/merugikan", category: "HSK5A Lesson 11", example: "吸烟会危害健康。" },
+  { id: "414", hanzi: "人类", pinyin: "rénlèi", indonesian: "umat manusia", category: "HSK5A Lesson 11", example: "保护环境是人类的责任。" },
+  { id: "415", hanzi: "机制", pinyin: "jīzhì", indonesian: "mekanisme", category: "HSK5A Lesson 11", example: "公司的管理机制很完善。" },
+  { id: "416", hanzi: "生物", pinyin: "shēnɡwù", indonesian: "makhluk hidup", category: "HSK5A Lesson 11", example: "森林里有很多生物。" },
+  { id: "417", hanzi: "规律", pinyin: "ɡuīlǜ", indonesian: "hukum/norma", category: "HSK5A Lesson 11", example: "生活要遵循规律。" },
+  { id: "418", hanzi: "光线", pinyin: "ɡuānɡxiàn", indonesian: "cahaya/sinar", category: "HSK5A Lesson 11", example: "房间里光线很充足。" },
+  { id: "419", hanzi: "必要", pinyin: "bìyào", indonesian: "perlu/harus", category: "HSK5A Lesson 11", example: "做好准备是非常必要的。" },
+  { id: "420", hanzi: "过渡", pinyin: "ɡuòdù", indonesian: "peralihan/transisi", category: "HSK5A Lesson 11", example: "这是一个过渡阶段。" },
+  { id: "421", hanzi: "浅", pinyin: "qiǎn", indonesian: "dangkal/cetek", category: "HSK5A Lesson 11", example: "这条河很浅，适合儿童玩耍。" },
+  { id: "422", hanzi: "现代", pinyin: "xiàndài", indonesian: "zaman modern", category: "HSK5A Lesson 11", example: "现代科技发展迅速。" },
+  { id: "423", hanzi: "享受", pinyin: "xiǎnɡshòu", indonesian: "menikmati", category: "HSK5A Lesson 11", example: "假期里我们享受生活的乐趣。" },
+  { id: "424", hanzi: "用途", pinyin: "yònɡtú", indonesian: "kegunaan", category: "HSK5A Lesson 11", example: "这种工具有很多用途。" },
+  { id: "425", hanzi: "实验", pinyin: "shíyàn", indonesian: "percobaan/eksperimen", category: "HSK5A Lesson 11", example: "科学家正在做实验。" },
+  { id: "426", hanzi: "铃", pinyin: "línɡ", indonesian: "lonceng/bel", category: "HSK5A Lesson 11", example: "上课铃响了，大家回到教室。" },
+  { id: "427", hanzi: "所", pinyin: "suǒ", indonesian: "kt bantu utk kt kerja/objek adalah penderitanya", category: "HSK5A Lesson 11", example: "这是我所知道的全部情况。" },
+  { id: "428", hanzi: "状态", pinyin: "zhuànɡtài", indonesian: "kondisi", category: "HSK5A Lesson 11", example: "他的身体状态很好。" },
+  { id: "429", hanzi: "清醒", pinyin: "qīnɡxǐnɡ", indonesian: "sadar/siuman", category: "HSK5A Lesson 11", example: "他很快就清醒过来了。" },
+  { id: "430", hanzi: "呼吸", pinyin: "hūxī", indonesian: "bernafas", category: "HSK5A Lesson 11", example: "深呼吸有助于放松。" },
+  { id: "431", hanzi: "心理", pinyin: "xīnlǐ", indonesian: "mental/psikologi", category: "HSK5A Lesson 11", example: "心理健康很重要。" },
+  { id: "432", hanzi: "慌张", pinyin: "huānɡzhānɡ", indonesian: "gugup/panik", category: "HSK5A Lesson 11", example: "他遇到突发事件很慌张。" },
+  { id: "433", hanzi: "情绪", pinyin: "qínɡxù", indonesian: "emosi/mood", category: "HSK5A Lesson 11", example: "她最近情绪不太好。" },
+  { id: "434", hanzi: "低落", pinyin: "dīluò", indonesian: "turun(harga,emosi)", category: "HSK5A Lesson 11", example: "他的精神状态很低落。" },
+  { id: "435", hanzi: "记忆", pinyin: "jìyì", indonesian: "mengingat,ingatan,memori", category: "HSK5A Lesson 11", example: "这件事我记忆犹新。" },
+  { id: "436", hanzi: "计算", pinyin: "jìsuàn", indonesian: "menghitung/megkalkulasi", category: "HSK5A Lesson 11", example: "请你计算一下总价。" },
+  { id: "437", hanzi: "相当", pinyin: "xiānɡdānɡ", indonesian: "sepadan/sama dengan", category: "HSK5A Lesson 11", example: "他的能力相当强。" },
+  { id: "438", hanzi: "持续", pinyin: "chíxù", indonesian: "terus menerus/secara kontinu", category: "HSK5A Lesson 11", example: "雨持续了好几天。" },
+  { id: "439", hanzi: "数", pinyin: "shù", indonesian: "terhitung/terbilang", category: "HSK5A Lesson 11", example: "这里的树木数不胜数。" },
+  { id: "440", hanzi: "导致", pinyin: "dǎozhì", indonesian: "menyebabkan/mengakibatkan", category: "HSK5A Lesson 11", example: "他的行为导致了事故。" },
+  { id: "441", hanzi: "失眠", pinyin: "shīmián", indonesian: "insomnia", category: "HSK5A Lesson 11", example: "他最近经常失眠。" },
+  { id: "442", hanzi: "精神", pinyin: "jīnɡshén", indonesian: "semangat", category: "HSK5A Lesson 11", example: "他工作起来很有精神。" },
+  { id: "443", hanzi: "专家", pinyin: "zhuānjiā", indonesian: "ahli/pakar", category: "HSK5A Lesson 11", example: "请专家来指导工作。" },
+  { id: "444", hanzi: "采用", pinyin: "cǎiyònɡ", indonesian: "memakai/menggunakan", category: "HSK5A Lesson 11", example: "公司采用了新技术。" },
+  { id: "445", hanzi: "柔和", pinyin: "róuhé", indonesian: "halus/lembut", category: "HSK5A Lesson 11", example: "阳光柔和，非常舒适。" },
+  { id: "446", hanzi: "愿望", pinyin: "yuànwànɡ", indonesian: "keinginan", category: "HSK5A Lesson 11", example: "他的愿望是环游世界。" },
+  { id: "447", hanzi: "窗帘", pinyin: "chuānɡlián", indonesian: "gorden", category: "HSK5A Lesson 11", example: "我拉上窗帘，房间就暗了下来。" },
+  { id: "448", hanzi: "市场", pinyin: "shìchǎnɡ", indonesian: "pasar", category: "HSK5A Lesson 11", example: "水果在市场上很新鲜。" },
+  { id: "449", hanzi: "产品", pinyin: "chǎnpǐn", indonesian: "barang produksi", category: "HSK5A Lesson 11", example: "这个产品很受欢迎。" },
+  { id: "450", hanzi: "模仿", pinyin: "mófǎnɡ", indonesian: "meniru/mencontoh", category: "HSK5A Lesson 11", example: "小孩子喜欢模仿大人。" },
+  { id: "451", hanzi: "避免", pinyin: "bìmiǎn", indonesian: "mencegah/menghindar", category: "HSK5A Lesson 11", example: "我们要避免发生意外。" },
+  { id: "452", hanzi: "传统", pinyin: "chuántǒnɡ", indonesian: "tradisi/tradisional", category: "HSK5A Lesson 11", example: "春节是中国的传统节日。" },
+  { id: "453", hanzi: "生物钟", pinyin: "shēnɡwùzhōnɡ", indonesian: "jam biologi", category: "HSK5A Lesson 11", example: "生物钟影响人的作息时间。" },
+  { id: "454", hanzi: "新陈代谢", pinyin: "xīnchén-dàixiè", indonesian: "metabolisme", category: "HSK5A Lesson 11", example: "运动可以加快新陈代谢。" },
+  { id: "455", hanzi: "肾上腺素", pinyin: "shènshànɡxiànsù", indonesian: "adrenalin", category: "HSK5A Lesson 11", example: "刺激运动会让肾上腺素分泌增加。" },
+  { id: "456", hanzi: "血压", pinyin: "xuèyā", indonesian: "tekanan darah", category: "HSK5A Lesson 11", example: "高血压需要注意饮食。" },
+  { id: "457", hanzi: "用户", pinyin: "yònɡhù", indonesian: "pemakai", category: "HSK5A Lesson 12", example: "这个应用有很多用户。" },
+  { id: "458", hanzi: "颠球", pinyin: "diān qiú", indonesian: "menggojek bola", category: "HSK5A Lesson 12", example: "他在街上颠球非常厉害。" },
+  { id: "459", hanzi: "明星", pinyin: "mínɡxīnɡ", indonesian: "selebriti", category: "HSK5A Lesson 12", example: "这位明星很受欢迎。" },
+  { id: "460", hanzi: "直播", pinyin: "zhíbō", indonesian: "menayangkan langsung", category: "HSK5A Lesson 12", example: "今天晚上有一场直播比赛。" },
+  { id: "461", hanzi: "宝贝", pinyin: "bǎobèi", indonesian: "panggilan syg pd anak", category: "HSK5A Lesson 12", example: "妈妈叫宝宝小宝贝。" },
+  { id: "462", hanzi: "逗", pinyin: "dòu", indonesian: "mengguraukan/melengah", category: "HSK5A Lesson 12", example: "他喜欢逗小孩笑。" },
+  { id: "463", hanzi: "宣传", pinyin: "xuānchuán", indonesian: "mempropagandakan, menyebarluaskan", category: "HSK5A Lesson 12", example: "公司正在宣传新产品。" },
+  { id: "464", hanzi: "手笔", pinyin: "shǒubǐ", indonesian: "cara(mengatasi masalah/keadaan)", category: "HSK5A Lesson 12", example: "他在处理问题上很有手笔。" },
+  { id: "465", hanzi: "推广", pinyin: "tuīɡuǎnɡ", indonesian: "mempromosikan", category: "HSK5A Lesson 12", example: "他们正在推广新技术。" },
+  { id: "466", hanzi: "注册", pinyin: "zhùcè", indonesian: "mendaftar", category: "HSK5A Lesson 12", example: "请先注册账号再使用服务。" },
+  { id: "467", hanzi: "召开", pinyin: "zhàokāi", indonesian: "menggelar/mengadakan(pertemuan)", category: "HSK5A Lesson 12", example: "公司召开了季度会议。" },
+  { id: "468", hanzi: "合作", pinyin: "hézuò", indonesian: "kerjasama", category: "HSK5A Lesson 12", example: "两家公司决定合作发展。" },
+  { id: "469", hanzi: "伙伴", pinyin: "huǒbàn", indonesian: "partner/mitra", category: "HSK5A Lesson 12", example: "他是我的好伙伴。" },
+  { id: "470", hanzi: "总裁", pinyin: "zǒnɡcái", indonesian: "president direktur", category: "HSK5A Lesson 12", example: "公司总裁发表了讲话。" },
+  { id: "471", hanzi: "实现", pinyin: "shíxiàn", indonesian: "merealisasikan/mewujudkan", category: "HSK5A Lesson 12", example: "他终于实现了梦想。" },
+  { id: "472", hanzi: "覆盖", pinyin: "fùɡài", indonesian: "menyelimuti", category: "HSK5A Lesson 12", example: "网络信号覆盖整个城市。" },
+  { id: "473", hanzi: "移动", pinyin: "yídònɡ", indonesian: "bergerak/bergeser", category: "HSK5A Lesson 12", example: "他正在移动家具。" },
+  { id: "474", hanzi: "通信", pinyin: "tōnɡxìn", indonesian: "berkorespondensi", category: "HSK5A Lesson 12", example: "现代通信非常便捷。" },
+  { id: "475", hanzi: "应用", pinyin: "yìnɡyònɡ", indonesian: "menerapkan", category: "HSK5A Lesson 12", example: "新技术被广泛应用。" },
+  { id: "476", hanzi: "企业", pinyin: "qǐyè", indonesian: "perusahaan", category: "HSK5A Lesson 12", example: "这家企业发展迅速。" },
+  { id: "477", hanzi: "称霸", pinyin: "chēnɡbà", indonesian: "merajai", category: "HSK5A Lesson 12", example: "他想在行业中称霸。" },
+  { id: "478", hanzi: "背景", pinyin: "bèijǐnɡ", indonesian: "latar belakang", category: "HSK5A Lesson 12", example: "他的背景很复杂。" },
+  { id: "479", hanzi: "高级", pinyin: "ɡāojí", indonesian: "senior/derajat tinggi", category: "HSK5A Lesson 12", example: "这是一个高级会员。" },
+  { id: "480", hanzi: "副", pinyin: "fù", indonesian: "wakil", category: "HSK5A Lesson 12", example: "他是副总经理。" },
+  { id: "481", hanzi: "开发", pinyin: "kāifā", indonesian: "membuka/mengeksploitasi", category: "HSK5A Lesson 12", example: "公司正在开发新产品。" },
+  { id: "482", hanzi: "中心", pinyin: "zhōnɡxīn", indonesian: "pusat", category: "HSK5A Lesson 12", example: "学校位于市中心。" },
+  { id: "483", hanzi: "相关", pinyin: "xiānɡɡuān", indonesian: "saling berhubungan", category: "HSK5A Lesson 12", example: "这些问题彼此相关。" },
+  { id: "484", hanzi: "业务", pinyin: "yèwù", indonesian: "bisnis/usaha", category: "HSK5A Lesson 12", example: "他负责公司的业务发展。" },
+  { id: "485", hanzi: "现实", pinyin: "xiànshí", indonesian: "realita/aktual", category: "HSK5A Lesson 12", example: "面对现实很重要。" },
+  { id: "486", hanzi: "个人", pinyin: "ɡèrén", indonesian: "individu", category: "HSK5A Lesson 12", example: "个人能力决定成败。" },
+  { id: "487", hanzi: "以及", pinyin: "yǐjí", indonesian: "serta", category: "HSK5A Lesson 12", example: "包括老师以及学生都来了。" },
+  { id: "488", hanzi: "程度", pinyin: "chénɡdù", indonesian: "tingkat/derajat", category: "HSK5A Lesson 12", example: "他的中文程度很高。" },
+  { id: "489", hanzi: "发达", pinyin: "fādá", indonesian: "maju/makmur", category: "HSK5A Lesson 12", example: "这座城市经济发达。" },
+  { id: "490", hanzi: "创新", pinyin: "chuànɡxīn", indonesian: "inovasi/menciptakan yg baru", category: "HSK5A Lesson 12", example: "企业要不断创新。" },
+  { id: "491", hanzi: "领导", pinyin: "lǐnɡdǎo", indonesian: "pemimpin/pimpinan", category: "HSK5A Lesson 12", example: "领导鼓励员工努力工作。" },
+  { id: "492", hanzi: "地位", pinyin: "dìwèi", indonesian: "status/posisi", category: "HSK5A Lesson 12", example: "他在公司地位很高。" },
+  { id: "493", hanzi: "经营", pinyin: "jīnɡyínɡ", indonesian: "mengelola", category: "HSK5A Lesson 12", example: "他经营这家公司多年。" },
+  { id: "494", hanzi: "销售", pinyin: "xiāoshòu", indonesian: "menjual/memasarkan", category: "HSK5A Lesson 12", example: "他们负责产品销售。" },
+  { id: "495", hanzi: "针对", pinyin: "zhēnduì", indonesian: "ditujukan pd/sesuai dgn", category: "HSK5A Lesson 12", example: "这个计划针对年轻人。" },
+  { id: "496", hanzi: "当地", pinyin: "dānɡdì", indonesian: "setempat/lokal", category: "HSK5A Lesson 12", example: "当地文化很有特色。" },
+  { id: "497", hanzi: "代言", pinyin: "dài yán", indonesian: "juru bicara", category: "HSK5A Lesson 12", example: "他为品牌代言。" },
+  { id: "498", hanzi: "华裔", pinyin: "huáyì", indonesian: "keturunan tionghua", category: "HSK5A Lesson 12", example: "他是一位华裔作家。" },
+  { id: "499", hanzi: "移民", pinyin: "yímín", indonesian: "imigran", category: "HSK5A Lesson 12", example: "许多人选择移民到国外。" },
+  { id: "500", hanzi: "锯子", pinyin: "jùzi", indonesian: "gergaji", category: "HSK5A Lesson 13", example: "他用锯子把木头锯开。" },
+  { id: "501", hanzi: "筐", pinyin: "kuānɡ", indonesian: "keranjang", category: "HSK5A Lesson 13", example: "篮子里装满了水果。" },
+  { id: "502", hanzi: "训练", pinyin: "xùnliàn", indonesian: "melatih", category: "HSK5A Lesson 13", example: "他每天训练两个小时。" },
+  { id: "503", hanzi: "缺乏", pinyin: "quēfá", indonesian: "kekurangan/tidak cukup", category: "HSK5A Lesson 13", example: "他缺乏经验。" },
+  { id: "504", hanzi: "项目", pinyin: "xiànɡmù", indonesian: "proyek", category: "HSK5A Lesson 13", example: "这个项目需要很多资金。" },
+  { id: "505", hanzi: "桃", pinyin: "táo", indonesian: "buah persik", category: "HSK5A Lesson 13", example: "我喜欢吃桃子。" },
+  { id: "506", hanzi: "装", pinyin: "zhuānɡ", indonesian: "memuat", category: "HSK5A Lesson 13", example: "他把书装进背包。" },
+  { id: "507", hanzi: "启发", pinyin: "qǐfā", indonesian: "inspirasi/mengilhami", category: "HSK5A Lesson 13", example: "老师的话启发了我。" },
+  { id: "508", hanzi: "安装", pinyin: "ānzhuānɡ", indonesian: "memasang", category: "HSK5A Lesson 13", example: "请安装这个软件。" },
+  { id: "509", hanzi: "栏杆", pinyin: "lánɡǎn", indonesian: "pagar", category: "HSK5A Lesson 13", example: "小心栏杆不要撞到。" },
+  { id: "510", hanzi: "甲", pinyin: "jiǎ", indonesian: "yang pertama", category: "HSK5A Lesson 13", example: "甲方负责项目管理。" },
+  { id: "511", hanzi: "乙", pinyin: "yǐ", indonesian: "kedua", category: "HSK5A Lesson 13", example: "乙方提供技术支持。" },
+  { id: "512", hanzi: "工具", pinyin: "ɡōnɡjù", indonesian: "alat/perkakas", category: "HSK5A Lesson 13", example: "我们需要一些工具来修理房子。" },
+  { id: "513", hanzi: "投篮", pinyin: "tóu lán", indonesian: "memasukkan(bola basket)", category: "HSK5A Lesson 13", example: "他投篮很准。" },
+  { id: "514", hanzi: "踩", pinyin: "cǎi", indonesian: "menginjak", category: "HSK5A Lesson 13", example: "小心，不要踩到花。" },
+  { id: "515", hanzi: "一再", pinyin: "yízài", indonesian: "berulang kali", category: "HSK5A Lesson 13", example: "他一再强调安全问题。" },
+  { id: "516", hanzi: "重复", pinyin: "chónɡfù", indonesian: "mengulang", category: "HSK5A Lesson 13", example: "请不要重复同样的错误。" },
+  { id: "517", hanzi: "断断续续", pinyin: "duàn duàn xù xù", indonesian: "putus sambung", category: "HSK5A Lesson 13", example: "雨断断续续地下了一整天。" },
+  { id: "518", hanzi: "激烈", pinyin: "jīliè", indonesian: "sengit/seru", category: "HSK5A Lesson 13", example: "比赛非常激烈。" },
+  { id: "519", hanzi: "气氛", pinyin: "qìfēn", indonesian: "suasana", category: "HSK5A Lesson 13", example: "聚会的气氛很热烈。" },
+  { id: "520", hanzi: "何况", pinyin: "hékuànɡ", indonesian: "apalagi", category: "HSK5A Lesson 13", example: "他不想去，何况你也不去。" },
+  { id: "521", hanzi: "球迷", pinyin: "qiúmí", indonesian: "penggemar bola", category: "HSK5A Lesson 13", example: "球迷们为球队加油。" },
+  { id: "522", hanzi: "工程师", pinyin: "ɡōnɡchénɡshī", indonesian: "insinyur", category: "HSK5A Lesson 13", example: "工程师正在设计新机器。" },
+  { id: "523", hanzi: "机器", pinyin: "jīqì", indonesian: "mesin", category: "HSK5A Lesson 13", example: "工厂里有很多机器。" },
+  { id: "524", hanzi: "顺畅", pinyin: "shùnchànɡ", indonesian: "lancar/mulus", category: "HSK5A Lesson 13", example: "交通很顺畅。" },
+  { id: "525", hanzi: "幼儿园", pinyin: "yòuryuán", indonesian: "taman kanak2", category: "HSK5A Lesson 13", example: "孩子每天去幼儿园。" },
+  { id: "526", hanzi: "好奇", pinyin: "hàoqí", indonesian: "ingin tahu", category: "HSK5A Lesson 13", example: "孩子们对新事物很感到好奇。" },
+  { id: "527", hanzi: "何必", pinyin: "hébì", indonesian: "buat apa", category: "HSK5A Lesson 13", example: "何必担心呢？" },
+  { id: "528", hanzi: "多亏", pinyin: "duōkuī", indonesian: "mujur/untung", category: "HSK5A Lesson 13", example: "多亏了大家的帮助，我们完成了任务。" },
+  { id: "529", hanzi: "连忙", pinyin: "liánmánɡ", indonesian: "segera/cepat", category: "HSK5A Lesson 13", example: "他连忙跑去帮忙。" },
+  { id: "530", hanzi: "瞧", pinyin: "qiáo", indonesian: "memandang", category: "HSK5A Lesson 13", example: "瞧，那边有人来了！" },
+  { id: "531", hanzi: "困扰", pinyin: "kùnrǎo", indonesian: "dirundung/disusahkan", category: "HSK5A Lesson 13", example: "噪音困扰了他很久。" },
+  { id: "532", hanzi: "思维", pinyin: "sīwéi", indonesian: "pemikiran", category: "HSK5A Lesson 13", example: "他的思维非常敏捷。" },
+  { id: "533", hanzi: "呆", pinyin: "dāi", indonesian: "dungu", category: "HSK5A Lesson 13", example: "他看起来呆呆的。" },
+  { id: "534", hanzi: "造成", pinyin: "zàochénɡ", indonesian: "mengakibatkan", category: "HSK5A Lesson 13", example: "这次事故造成了严重损失。" },
+  { id: "535", hanzi: "仿佛", pinyin: "fǎnɡfú", indonesian: "seolah-olah", category: "HSK5A Lesson 13", example: "他仿佛没听见我说话。" },
+  { id: "536", hanzi: "阻碍", pinyin: "zǔ'ài", indonesian: "menghalangi, halangan", category: "HSK5A Lesson 13", example: "困难不能阻碍我们前进。" },
+  { id: "537", hanzi: "四合院", pinyin: "sìhéyuàn", indonesian: "rumah empat persegi", category: "HSK5A Lesson 14", example: "北京的四合院很有特色。" },
+  { id: "538", hanzi: "民居", pinyin: "mínjū", indonesian: "tempat tinggal/sipil", category: "HSK5A Lesson 14", example: "这种民居已有百年历史。" },
+  { id: "539", hanzi: "组合", pinyin: "zǔhé", indonesian: "mengkombinasikan", category: "HSK5A Lesson 14", example: "他们将多种材料组合在一起。" },
+  { id: "540", hanzi: "建筑", pinyin: "jiànzhù", indonesian: "bangunan/arsitektur", category: "HSK5A Lesson 14", example: "这座建筑很有特色。" },
+  { id: "541", hanzi: "形式", pinyin: "xínɡshì", indonesian: "bentuk", category: "HSK5A Lesson 14", example: "会议的形式很灵活。" },
+  { id: "542", hanzi: "所谓", pinyin: "suǒwèi", indonesian: "yang disebut", category: "HSK5A Lesson 14", example: "所谓朋友，就是在困难时支持你的人。" },
+  { id: "543", hanzi: "方", pinyin: "fānɡ", indonesian: "persegi empat", category: "HSK5A Lesson 14", example: "这个房间是方形的。" },
+  { id: "544", hanzi: "广泛", pinyin: "ɡuǎnɡfàn", indonesian: "luas/merata", category: "HSK5A Lesson 14", example: "这种做法在全国广泛应用。" },
+  { id: "545", hanzi: "样式", pinyin: "yànɡ shì", indonesian: "model/contoh", category: "HSK5A Lesson 14", example: "这种样式很受欢迎。" },
+  { id: "546", hanzi: "代表", pinyin: "dàibiǎo", indonesian: "mewakili/atas nama", category: "HSK5A Lesson 14", example: "他代表公司参加会议。" },
+  { id: "547", hanzi: "通常", pinyin: "tōnɡchánɡ", indonesian: "umumnya", category: "HSK5A Lesson 14", example: "他通常早上七点起床。" },
+  { id: "548", hanzi: "并列", pinyin: "bìnɡliè", indonesian: "sejajar/setara", category: "HSK5A Lesson 14", example: "这两种方案并列提出。" },
+  { id: "549", hanzi: "组成", pinyin: "zǔchénɡ", indonesian: "membentuk", category: "HSK5A Lesson 14", example: "团队由五个人组成。" },
+  { id: "550", hanzi: "长辈", pinyin: "zhǎnɡbèi", indonesian: "senior", category: "HSK5A Lesson 14", example: "我们要尊重长辈。" },
+  { id: "551", hanzi: "具备", pinyin: "jùbèi", indonesian: "memiliki", category: "HSK5A Lesson 14", example: "他具备成为好领导的素质。" },
+  { id: "552", hanzi: "日常", pinyin: "rìchánɡ", indonesian: "sehari-hari", category: "HSK5A Lesson 14", example: "日常生活需要规律作息。" },
+  { id: "553", hanzi: "起居", pinyin: "qǐjū", indonesian: "kehidupan sehari2", category: "HSK5A Lesson 14", example: "老人们的起居很规律。" },
+  { id: "554", hanzi: "接待", pinyin: "jiēdài", indonesian: "melayani/menerima", category: "HSK5A Lesson 14", example: "酒店负责接待客人。" },
+  { id: "555", hanzi: "功能", pinyin: "ɡōnɡnénɡ", indonesian: "fungsi/kegunaan", category: "HSK5A Lesson 14", example: "这个软件功能很多。" },
+  { id: "556", hanzi: "厢房", pinyin: "xiānɡ fánɡ", indonesian: "kamar pinggir", category: "HSK5A Lesson 14", example: "客人住在厢房里。" },
+  { id: "557", hanzi: "走廊", pinyin: "zǒulánɡ", indonesian: "koridor", category: "HSK5A Lesson 14", example: "走廊里摆放着花盆。" },
+  { id: "558", hanzi: "空间", pinyin: "kōnɡjiān", indonesian: "ruang", category: "HSK5A Lesson 14", example: "这个房间空间很大。" },
+  { id: "559", hanzi: "种", pinyin: "zhònɡ", indonesian: "menanam", category: "HSK5A Lesson 14", example: "他们在院子里种了花。" },
+  { id: "560", hanzi: "竹子", pinyin: "zhú zǐ", indonesian: "bambu", category: "HSK5A Lesson 14", example: "院子里种满了竹子。" },
+  { id: "561", hanzi: "则", pinyin: "zé", indonesian: "menyatakan sebab akibat/syarat", category: "HSK5A Lesson 14", example: "如果天气好，则出门散步。" },
+  { id: "562", hanzi: "金鱼", pinyin: "jīnyú", indonesian: "ikan mas", category: "HSK5A Lesson 14", example: "鱼缸里养了几条金鱼。" },
+  { id: "563", hanzi: "创造", pinyin: "chuànɡzào", indonesian: "menciptakan", category: "HSK5A Lesson 14", example: "他创造了一个新产品。" },
+  { id: "564", hanzi: "情趣", pinyin: "qínɡqù", indonesian: "perangai dan kegemaran", category: "HSK5A Lesson 14", example: "她的家充满情趣。" },
+  { id: "565", hanzi: "因而", pinyin: "yīn'ér", indonesian: "dgn demikian", category: "HSK5A Lesson 14", example: "他努力学习，因而取得好成绩。" },
+  { id: "566", hanzi: "为", pinyin: "wèi", indonesian: "dipadukan dengan 所 utk pasif", category: "HSK5A Lesson 14", example: "这本书为人所喜爱。" },
+  { id: "567", hanzi: "关闭", pinyin: "ɡuānbì", indonesian: "menutup/mengunci", category: "HSK5A Lesson 14", example: "请关闭门窗。" },
+  { id: "568", hanzi: "封闭", pinyin: "fēnɡbì", indonesian: "menyegel/menutup", category: "HSK5A Lesson 14", example: "这条道路已封闭。" },
+  { id: "569", hanzi: "打交道", pinyin: "dǎjiāodào", indonesian: "berhubungan/berurusan", category: "HSK5A Lesson 14", example: "我们经常和客户打交道。" },
+  { id: "570", hanzi: "日子", pinyin: "rìzi", indonesian: "kehidupan/penghidupan", category: "HSK5A Lesson 14", example: "他们的日子过得很幸福。" },
+  { id: "571", hanzi: "充分", pinyin: "chōnɡfēn", indonesian: "sepenuhnya/cukup", category: "HSK5A Lesson 14", example: "他充分准备了比赛。" },
+  { id: "572", hanzi: "令", pinyin: "lìnɡ", indonesian: "menyebabkan", category: "HSK5A Lesson 14", example: "这个消息令大家很惊讶。" },
+  { id: "573", hanzi: "亲切", pinyin: "qīnqiè", indonesian: "ramah/mesra", category: "HSK5A Lesson 14", example: "老师对学生很亲切。" },
+  { id: "574", hanzi: "劳动", pinyin: "láodònɡ", indonesian: "bekerja", category: "HSK5A Lesson 14", example: "劳动是光荣的。" },
+  { id: "575", hanzi: "人民", pinyin: "rénmín", indonesian: "rakyat", category: "HSK5A Lesson 14", example: "人民生活越来越好。" },
+  { id: "576", hanzi: "矛盾", pinyin: "máodùn", indonesian: "konflik/bertentangan", category: "HSK5A Lesson 14", example: "他们之间存在矛盾。" },
+  { id: "577", hanzi: "浓", pinyin: "nónɡ", indonesian: "kental/kuat", category: "HSK5A Lesson 14", example: "茶味很浓。" },
+  { id: "578", hanzi: "纸上谈兵", pinyin: "zhǐshàng-tánbīnɡ", indonesian: "mendiskusikan strategi diatas kertas", category: "HSK5A Lesson 15", example: "空谈只会纸上谈兵，无法解决实际问题。" },
+  { id: "579", hanzi: "军事", pinyin: "jūnshì", indonesian: "kemiliteran", category: "HSK5A Lesson 15", example: "他对军事很感兴趣。" },
+  { id: "580", hanzi: "敌人", pinyin: "dírén", indonesian: "musuh/lawan", category: "HSK5A Lesson 15", example: "他们成功击退敌人。" },
+  { id: "581", hanzi: "理论", pinyin: "lǐlùn", indonesian: "teori", category: "HSK5A Lesson 15", example: "这个理论很有道理。" },
+  { id: "582", hanzi: "作战", pinyin: "zuòzhàn", indonesian: "bertempur", category: "HSK5A Lesson 15", example: "军队准备作战。" },
+  { id: "583", hanzi: "毛病", pinyin: "máobìnɡ", indonesian: "cacat/kelemahan", category: "HSK5A Lesson 15", example: "机器有一些毛病，需要修理。" },
+  { id: "584", hanzi: "道理", pinyin: "dàolǐ", indonesian: "prinsip/teori", category: "HSK5A Lesson 15", example: "他说的话很有道理。" },
+  { id: "585", hanzi: "迟早", pinyin: "chízǎo", indonesian: "cepat atau lambat", category: "HSK5A Lesson 15", example: "迟早会有人发现真相。" },
+  { id: "586", hanzi: "军队", pinyin: "jūnduì", indonesian: "tentara/pasukan", category: "HSK5A Lesson 15", example: "军队正在训练新兵。" },
+  { id: "587", hanzi: "派", pinyin: "pài", indonesian: "mengirim/mengutus", category: "HSK5A Lesson 15", example: "公司派我去出差。" },
+  { id: "588", hanzi: "弱", pinyin: "ruò", indonesian: "lemah", category: "HSK5A Lesson 15", example: "他的身体很弱，需要休息。" },
+  { id: "589", hanzi: "形势", pinyin: "xínɡshì", indonesian: "situasi/ keadaan", category: "HSK5A Lesson 15", example: "目前的形势很严峻。" },
+  { id: "590", hanzi: "命令", pinyin: "mìnɡlìnɡ", indonesian: "perintah/komando", category: "HSK5A Lesson 15", example: "将军下达了命令。" },
+  { id: "591", hanzi: "守", pinyin: "shǒu", indonesian: "menjaga/ mempertahankan", category: "HSK5A Lesson 15", example: "士兵在边境守卫。" },
+  { id: "592", hanzi: "阵地", pinyin: "zhèndì", indonesian: "posisi/ barisan", category: "HSK5A Lesson 15", example: "军队占领了阵地。" },
+  { id: "593", hanzi: "绝对", pinyin: "juéduì", indonesian: "mutlak/ pasti", category: "HSK5A Lesson 15", example: "安全绝对重要。" },
+  { id: "594", hanzi: "主动", pinyin: "zhǔdònɡ", indonesian: "inisiatif", category: "HSK5A Lesson 15", example: "他主动帮忙解决问题。" },
+  { id: "595", hanzi: "挑战", pinyin: "tiǎozhàn", indonesian: "tantangan/ menantang", category: "HSK5A Lesson 15", example: "面对挑战，他毫不退缩。" },
+  { id: "596", hanzi: "骂", pinyin: "mà", indonesian: "memaki/ mengumpat", category: "HSK5A Lesson 15", example: "他因为迟到被老师骂了。" },
+  { id: "597", hanzi: "胆小鬼", pinyin: "dǎnxiǎoɡuǐ", indonesian: "pengecut", category: "HSK5A Lesson 15", example: "不要做胆小鬼，勇敢面对。" },
+  { id: "598", hanzi: "胜利", pinyin: "shènɡlì", indonesian: "menang", category: "HSK5A Lesson 15", example: "经过努力，他们取得胜利。" },
+  { id: "599", hanzi: "调动", pinyin: "diàodònɡ", indonesian: "memutasikan/ memindahkan", category: "HSK5A Lesson 15", example: "公司调动了部门人员。" },
+  { id: "600", hanzi: "散布", pinyin: "sànbù", indonesian: "menyiarkan/ menyebarluaskan", category: "HSK5A Lesson 15", example: "不要散布谣言。" },
+  { id: "601", hanzi: "谣言", pinyin: "yáoyán", indonesian: "rumor", category: "HSK5A Lesson 15", example: "这只是一个谣言，不可信。" },
+  { id: "602", hanzi: "上当", pinyin: "shànɡdànɡ", indonesian: "tertipu/ terpedaya", category: "HSK5A Lesson 15", example: "小心不要上当受骗。" },
+  { id: "603", hanzi: "再三", pinyin: "zàisān", indonesian: "berulang kali", category: "HSK5A Lesson 15", example: "老师再三强调作业的重要性。" },
+  { id: "604", hanzi: "阻止", pinyin: "zǔzhǐ", indonesian: "melarang/ mencegah", category: "HSK5A Lesson 15", example: "他试图阻止争吵。" },
+  { id: "605", hanzi: "任命", pinyin: "rènmìnɡ", indonesian: "menunjuk, persetujuan", category: "HSK5A Lesson 15", example: "董事会任命了新总经理。" },
+  { id: "606", hanzi: "独立", pinyin: "dúlì", indonesian: "mandiri/ berdiri sendiri", category: "HSK5A Lesson 15", example: "这个国家于1949年独立。" },
+  { id: "607", hanzi: "资格", pinyin: "zīɡé", indonesian: "kualifikasi/ kelayakan", category: "HSK5A Lesson 15", example: "他具备比赛资格。" },
+  { id: "608", hanzi: "糊涂", pinyin: "hútu", indonesian: "bingung/ kacau pikiran", category: "HSK5A Lesson 15", example: "他把事情搞得很糊涂。" },
+  { id: "609", hanzi: "公元", pinyin: "ɡōnɡyuán", indonesian: "sesudah masehi", category: "HSK5A Lesson 15", example: "公元2025年发生了大事件。" },
+  { id: "610", hanzi: "盲目", pinyin: "mánɡmù", indonesian: "membutakan", category: "HSK5A Lesson 15", example: "盲目跟风是不好的。" },
+  { id: "611", hanzi: "轻视", pinyin: "qīnɡshì", indonesian: "meremehkan/ memandang rendah", category: "HSK5A Lesson 15", example: "不要轻视任何人。" },
+  { id: "612", hanzi: "方案", pinyin: "fānɡàn", indonesian: "konsep/ rancangan", category: "HSK5A Lesson 15", example: "公司制定了新的方案。" },
+  { id: "613", hanzi: "进攻", pinyin: "jìnɡōnɡ", indonesian: "menyerang", category: "HSK5A Lesson 15", example: "球队开始进攻。" },
+  { id: "614", hanzi: "宝贵", pinyin: "bǎoɡuì", indonesian: "sangat berharga", category: "HSK5A Lesson 15", example: "时间是宝贵的资源。" },
+  { id: "615", hanzi: "讽刺", pinyin: "fěnɡcì", indonesian: "menyindir", category: "HSK5A Lesson 15", example: "他的文章讽刺了社会的不公。" },
+  { id: "616", hanzi: "灵活", pinyin: "línɡhuó", indonesian: "fleksibel", category: "HSK5A Lesson 15", example: "工作安排非常灵活。" },
+  { id: "617", hanzi: "节食", pinyin: "jié shí", indonesian: "diet", category: "HSK5A Lesson 16", example: "为了减肥，他开始节食。" },
+  { id: "618", hanzi: "报道", pinyin: "bàodào", indonesian: "melaporkan/laporan", category: "HSK5A Lesson 16", example: "新闻报道了这起事件。" },
+  { id: "619", hanzi: "营养", pinyin: "yínɡyǎnɡ", indonesian: "nutrisi/gizi", category: "HSK5A Lesson 16", example: "孩子需要充足的营养。" },
+  { id: "620", hanzi: "摄入", pinyin: "shè rù", indonesian: "menyerap", category: "HSK5A Lesson 16", example: "每天摄入足够的蛋白质很重要。" },
+  { id: "621", hanzi: "模式", pinyin: "móshì", indonesian: "model/pola", category: "HSK5A Lesson 16", example: "这种学习模式很有效。" },
+  { id: "622", hanzi: "波动", pinyin: "bōdònɡ", indonesian: "naik turun", category: "HSK5A Lesson 16", example: "股票价格不断波动。" },
+  { id: "623", hanzi: "总共", pinyin: "zǒnɡɡònɡ", indonesian: "seluruhnya", category: "HSK5A Lesson 16", example: "这次旅行总共花了5000元。" },
+  { id: "624", hanzi: "参与", pinyin: "cānyǔ", indonesian: "ikut ambil bagian", category: "HSK5A Lesson 16", example: "大家都积极参与活动。" },
+  { id: "625", hanzi: "人员", pinyin: "rényuán", indonesian: "staf / pegawai", category: "HSK5A Lesson 16", example: "公司增加了工作人员。" },
+  { id: "626", hanzi: "相对", pinyin: "xiānɡduì", indonesian: "relatif, berhadapan", category: "HSK5A Lesson 16", example: "这个问题相对简单。" },
+  { id: "627", hanzi: "类型", pinyin: "lèixínɡ", indonesian: "kategori", category: "HSK5A Lesson 16", example: "不同类型的书有不同的读者。" },
+  { id: "628", hanzi: "称", pinyin: "chēnɡ", indonesian: "menimbang", category: "HSK5A Lesson 16", example: "他用秤称了水果的重量。" },
+  { id: "629", hanzi: "可靠", pinyin: "kěkào", indonesian: "dapat diandalkan", category: "HSK5A Lesson 16", example: "这是一个可靠的消息来源。" },
+  { id: "630", hanzi: "纳入", pinyin: "nàrù", indonesian: "menyalurkan ke", category: "HSK5A Lesson 16", example: "这些项目被纳入年度计划。" },
+  { id: "631", hanzi: "分析", pinyin: "fēnxī", indonesian: "menganalisa", category: "HSK5A Lesson 16", example: "请分析这份数据。" },
+  { id: "632", hanzi: "志愿者", pinyin: "zhìyuàn zhě", indonesian: "sukarelawan", category: "HSK5A Lesson 16", example: "许多志愿者参加了活动。" },
+  { id: "633", hanzi: "跟踪", pinyin: "ɡēnzōnɡ", indonesian: "mengikuti jejak", category: "HSK5A Lesson 16", example: "医生跟踪患者的康复情况。" },
+  { id: "634", hanzi: "成果", pinyin: "chénɡɡuǒ", indonesian: "hasil/buah", category: "HSK5A Lesson 16", example: "经过努力，他们取得了丰硕成果。" },
+  { id: "635", hanzi: "清晰", pinyin: "qīnɡxī", indonesian: "jelas/terang", category: "HSK5A Lesson 16", example: "他的表达非常清晰。" },
+  { id: "636", hanzi: "即", pinyin: "jí", indonesian: "yaitu/yakni", category: "HSK5A Lesson 16", example: "这本书即《红楼梦》也《西游记》都很有名。" },
+  { id: "637", hanzi: "升", pinyin: "shēnɡ", indonesian: "naik/promosi", category: "HSK5A Lesson 16", example: "他升职成为部门经理。" },
+  { id: "638", hanzi: "达到", pinyin: "dádào", indonesian: "mencapai/sampai", category: "HSK5A Lesson 16", example: "成绩达到了预期目标。" },
+  { id: "639", hanzi: "意外", pinyin: "yìwài", indonesian: "diluar dugaan/insiden", category: "HSK5A Lesson 16", example: "发生了一起意外事故。" },
+  { id: "640", hanzi: "存在", pinyin: "cúnzài", indonesian: "ada/eksis", category: "HSK5A Lesson 16", example: "问题依然存在。" },
+  { id: "641", hanzi: "明显", pinyin: "mínɡxiǎn", indonesian: "nyata/kentara", category: "HSK5A Lesson 16", example: "两者的差异很明显。" },
+  { id: "642", hanzi: "补偿", pinyin: "bǔchánɡ", indonesian: "kompensasi", category: "HSK5A Lesson 16", example: "公司给予了合理补偿。" },
+  { id: "643", hanzi: "立即", pinyin: "lìjí", indonesian: "segera/lantas", category: "HSK5A Lesson 16", example: "请立即处理这个问题。" },
+  { id: "644", hanzi: "趋势", pinyin: "qūshì", indonesian: "kecendrungan/tendensi", category: "HSK5A Lesson 16", example: "这种趋势值得关注。" },
+  { id: "645", hanzi: "差异", pinyin: "chāyì", indonesian: "perbedaan", category: "HSK5A Lesson 16", example: "不同地区存在差异。" },
+  { id: "646", hanzi: "联合", pinyin: "liánhé", indonesian: "bersatu/bergabung bersama", category: "HSK5A Lesson 16", example: "几家公司联合开发新产品。" },
+  { id: "647", hanzi: "个别", pinyin: "ɡèbié", indonesian: "masing-masing", category: "HSK5A Lesson 16", example: "个别学生没有完成作业。" },
+  { id: "648", hanzi: "表明", pinyin: "biǎomínɡ", indonesian: "menunjukkan/menyatukan", category: "HSK5A Lesson 16", example: "研究表明运动对健康有益。" },
+  { id: "649", hanzi: "临时", pinyin: "línshí", indonesian: "untuk sementara", category: "HSK5A Lesson 16", example: "会议临时取消了。" },
+  { id: "650", hanzi: "现象", pinyin: "xiànxiànɡ", indonesian: "fenomena", category: "HSK5A Lesson 16", example: "这是自然界的正常现象。" },
+  { id: "651", hanzi: "非", pinyin: "fēi", indonesian: "bukan/tidak", category: "HSK5A Lesson 16", example: "这是非公开场合。" },
+  { id: "652", hanzi: "就餐", pinyin: "jiùcān", indonesian: "makan", category: "HSK5A Lesson 16", example: "请在餐厅就餐。" },
+  { id: "653", hanzi: "放纵", pinyin: "fànɡzònɡ", indonesian: "membiarkan/berbuat semaunya", category: "HSK5A Lesson 16", example: "不要放纵孩子的坏习惯。" },
+  { id: "654", hanzi: "苗条", pinyin: "miáotiao", indonesian: "langsing", category: "HSK5A Lesson 16", example: "她身材苗条，非常健康。" },
+  { id: "655", hanzi: "借口", pinyin: "jièkǒu", indonesian: "berdalih/alasan", category: "HSK5A Lesson 16", example: "不要找借口逃避责任。" },
+  { id: "656", hanzi: "采取", pinyin: "cǎiqǔ", indonesian: "mengambil/melakukan", category: "HSK5A Lesson 16", example: "公司采取了新措施。" },
+  { id: "657", hanzi: "措施", pinyin: "cuòshī", indonesian: "tindakan", category: "HSK5A Lesson 16", example: "政府出台了防疫措施。" },
+  { id: "658", hanzi: "事物", pinyin: "shìwù", indonesian: "benda/objek", category: "HSK5A Lesson 17", example: "生活中有许多有趣的事物。" },
+  { id: "659", hanzi: "高峰", pinyin: "ɡāofēnɡ", indonesian: "puncak", category: "HSK5A Lesson 17", example: "登上山的高峰非常壮观。" },
+  { id: "660", hanzi: "终点", pinyin: "zhōnɡdiǎn", indonesian: "pemberhentian terakhir", category: "HSK5A Lesson 17", example: "比赛的终点就在前方。" },
+  { id: "661", hanzi: "迅速", pinyin: "xùnsù", indonesian: "cepat/ pesat", category: "HSK5A Lesson 17", example: "信息传播得非常迅速。" },
+  { id: "662", hanzi: "深刻", pinyin: "shēnkè", indonesian: "mendalam", category: "HSK5A Lesson 17", example: "他的印象非常深刻。" },
+  { id: "663", hanzi: "戏剧", pinyin: "xìjù", indonesian: "drama/ teater", category: "HSK5A Lesson 17", example: "我们去看了一场精彩的戏剧。" },
+  { id: "664", hanzi: "投入", pinyin: "tóurù", indonesian: "terjun/ masuk", category: "HSK5A Lesson 17", example: "他全身心投入工作。" },
+  { id: "665", hanzi: "服装", pinyin: "fúzhuānɡ", indonesian: "pakaian/ busana", category: "HSK5A Lesson 17", example: "这家店卖各种服装。" },
+  { id: "666", hanzi: "化妆", pinyin: "huàzhuānɡ", indonesian: "tata rias", category: "HSK5A Lesson 17", example: "她每天都会化妆。" },
+  { id: "667", hanzi: "道具", pinyin: "dàojù", indonesian: "perlengkapan/ alat2", category: "HSK5A Lesson 17", example: "演员们准备好表演的道具。" },
+  { id: "668", hanzi: "美术", pinyin: "měishù", indonesian: "seni rupa", category: "HSK5A Lesson 17", example: "他喜欢学习美术。" },
+  { id: "669", hanzi: "以", pinyin: "yǐ", indonesian: "agar demikian", category: "HSK5A Lesson 17", example: "请以安全为第一考虑。" },
+  { id: "670", hanzi: "良好", pinyin: "liánɡhǎo", indonesian: "baik", category: "HSK5A Lesson 17", example: "他有良好的学习习惯。" },
+  { id: "671", hanzi: "争取", pinyin: "zhēnɡqǔ", indonesian: "memperjuangkan/ merebut", category: "HSK5A Lesson 17", example: "大家要争取更多机会。" },
+  { id: "672", hanzi: "忽视", pinyin: "hūshì", indonesian: "mengabaikan/ melalaikan", category: "HSK5A Lesson 17", example: "不能忽视细节的重要性。" },
+  { id: "673", hanzi: "魅力", pinyin: "mèilì", indonesian: "daya tarik/ karisma", category: "HSK5A Lesson 17", example: "她有很大的个人魅力。" },
+  { id: "674", hanzi: "糟糕", pinyin: "zāo ɡāo", indonesian: "celaka", category: "HSK5A Lesson 17", example: "今天真糟糕，下雨又迟到。" },
+  { id: "675", hanzi: "婚礼", pinyin: "hūnlǐ", indonesian: "upacara pernikahan", category: "HSK5A Lesson 17", example: "他们邀请我参加婚礼。" },
+  { id: "676", hanzi: "等于", pinyin: "děnɡyú", indonesian: "sama/ serupa", category: "HSK5A Lesson 17", example: "努力学习等于取得好成绩。" },
+  { id: "677", hanzi: "度过", pinyin: "dùɡuò", indonesian: "melewatkan (waktu)", category: "HSK5A Lesson 17", example: "我们愉快地度过了假期。" },
+  { id: "678", hanzi: "告别", pinyin: "ɡàobié", indonesian: "berpamitan", category: "HSK5A Lesson 17", example: "他向朋友们告别。" },
+  { id: "679", hanzi: "平常", pinyin: "pínɡchánɡ", indonesian: "lazimnya/ umumnya/ biasanya", category: "HSK5A Lesson 17", example: "平常他很少迟到。" },
+  { id: "680", hanzi: "依然", pinyin: "yīrán", indonesian: "masih tetap/ seperti sediakala", category: "HSK5A Lesson 17", example: "尽管下雨，他依然出门。" },
+  { id: "681", hanzi: "推荐", pinyin: "tuījiàn", indonesian: "merekomendasi", category: "HSK5A Lesson 17", example: "老师推荐了这本书。" },
+  { id: "682", hanzi: "淋漓尽致", pinyin: "línlí-jìnzhì", indonesian: "sampai ke akarnya (pembahasan)", category: "HSK5A Lesson 17", example: "他把故事描述得淋漓尽致。" },
+  { id: "683", hanzi: "评价", pinyin: "pínɡjià", indonesian: "menilai", category: "HSK5A Lesson 17", example: "老师对学生的表现进行了评价。" },
+  { id: "684", hanzi: "烂", pinyin: "làn", indonesian: "rongsok/ buruk", category: "HSK5A Lesson 17", example: "这件衣服已经烂了。" },
+  { id: "685", hanzi: "主持", pinyin: "zhǔchí", indonesian: "mengurus/ memimpin", category: "HSK5A Lesson 17", example: "他主持会议。" },
+  { id: "686", hanzi: "运用", pinyin: "yùnyònɡ", indonesian: "memakai/ menggunakan", category: "HSK5A Lesson 17", example: "我们要学会运用知识解决问题。" },
+  { id: "687", hanzi: "开幕式", pinyin: "kāimùshì", indonesian: "upacara pembukaan", category: "HSK5A Lesson 17", example: "运动会开幕式非常隆重。" },
+  { id: "688", hanzi: "宁可", pinyin: "nìnɡkě", indonesian: "lebih baik", category: "HSK5A Lesson 17", example: "宁可迟到，也不要忘记带资料。" },
+  { id: "689", hanzi: "集中", pinyin: "jízhōnɡ", indonesian: "fokus/ memusatkan/ mengkonsentrasikan", category: "HSK5A Lesson 17", example: "学生们集中精力听讲。" },
+  { id: "690", hanzi: "体会", pinyin: "tǐhuì", indonesian: "menyadari/ belajar dari pengalaman", category: "HSK5A Lesson 17", example: "通过实践，他体会到了团队合作的重要性。" },
+  { id: "691", hanzi: "诺贝尔奖", pinyin: "nuòbèi'ěr jiǎnɡ", indonesian: "hadiah nobel", category: "HSK5A Lesson 17", example: "他因科学研究获得诺贝尔奖。" },
+  { id: "692", hanzi: "抽象", pinyin: "chōuxiànɡ", indonesian: "abstrak", category: "HSK5A Lesson 18", example: "这幅画非常抽象。" },
+  { id: "693", hanzi: "古典", pinyin: "ɡǔdiǎn", indonesian: "klasik", category: "HSK5A Lesson 18", example: "他喜欢古典音乐。" },
+  { id: "694", hanzi: "欣赏", pinyin: "xīnshǎnɡ", indonesian: "menikmati", category: "HSK5A Lesson 18", example: "大家欣赏这次展览的作品。" },
+  { id: "695", hanzi: "布", pinyin: "bù", indonesian: "kain", category: "HSK5A Lesson 18", example: "这块布很柔软。" },
+  { id: "696", hanzi: "规则", pinyin: "ɡuīzé", indonesian: "peraturan/ regulasi", category: "HSK5A Lesson 18", example: "请遵守比赛规则。" },
+  { id: "697", hanzi: "派", pinyin: "pai", indonesian: "golongan/ aliran", category: "HSK5A Lesson 18", example: "他属于文学派。" },
+  { id: "698", hanzi: "作品", pinyin: "zuòpǐn", indonesian: "karya (sastra/ seni)", category: "HSK5A Lesson 18", example: "这本书是他的代表作品。" },
+  { id: "699", hanzi: "洒", pinyin: "sǎ", indonesian: "menyiram/ memercik", category: "HSK5A Lesson 18", example: "他把水洒在花上。" },
+  { id: "700", hanzi: "极其", pinyin: "jíqí", indonesian: "sangat/ amat/ luar biasa", category: "HSK5A Lesson 18", example: "这个问题极其重要。" },
+  { id: "701", hanzi: "神秘", pinyin: "shénmì", indonesian: "misterius/ gaib/ mistik", category: "HSK5A Lesson 18", example: "他有一种神秘的气质。" },
+  { id: "702", hanzi: "丑陋", pinyin: "chǒulòu", indonesian: "jelek/ buruk", category: "HSK5A Lesson 18", example: "他的行为非常丑陋。" },
+  { id: "703", hanzi: "自由", pinyin: "zìyóu", indonesian: "kebebasan", category: "HSK5A Lesson 18", example: "他追求思想的自由。" },
+  { id: "704", hanzi: "设计", pinyin: "shèjì", indonesian: "merancang/ mendesain", category: "HSK5A Lesson 18", example: "她设计了一个新建筑。" },
+  { id: "705", hanzi: "组", pinyin: "zǔ", indonesian: "regu/ grup", category: "HSK5A Lesson 18", example: "学生们分成几个组。" },
+  { id: "706", hanzi: "幅", pinyin: "fú", indonesian: "satuan u/ lukisan", category: "HSK5A Lesson 18", example: "这幅画很有名。" },
+  { id: "707", hanzi: "出自", pinyin: "chūzì", indonesian: "datang dari/ keluar dari", category: "HSK5A Lesson 18", example: "这句话出自古代诗人。" },
+  { id: "708", hanzi: "业余", pinyin: "yèyú", indonesian: "amatir/ waktu diluar jam kerja", category: "HSK5A Lesson 18", example: "他业余时间学习绘画。" },
+  { id: "709", hanzi: "婴儿", pinyin: "yīnɡ'ér", indonesian: "bayi", category: "HSK5A Lesson 18", example: "婴儿在摇篮里睡觉。" },
+  { id: "710", hanzi: "猩猩", pinyin: "xīnɡ xīnɡ", indonesian: "gorila", category: "HSK5A Lesson 18", example: "动物园里有一只猩猩。" },
+  { id: "711", hanzi: "涂鸦", pinyin: "tú yā", indonesian: "coretan", category: "HSK5A Lesson 18", example: "孩子们在墙上涂鸦。" },
+  { id: "712", hanzi: "签", pinyin: "qiān", indonesian: "tandatangan", category: "HSK5A Lesson 18", example: "请在这里签名。" },
+  { id: "713", hanzi: "其余", pinyin: "qíyú", indonesian: "sisanya/ yang lain", category: "HSK5A Lesson 18", example: "其余的工作明天完成。" },
+  { id: "714", hanzi: "身份", pinyin: "shēnfen", indonesian: "identitas", category: "HSK5A Lesson 18", example: "他隐瞒了自己的身份。" },
+  { id: "715", hanzi: "确认", pinyin: "quèrèn", indonesian: "mengkonfirmasi", category: "HSK5A Lesson 18", example: "请确认会议时间。" },
+  { id: "716", hanzi: "随手", pinyin: "suíshǒu", indonesian: "sekalian", category: "HSK5A Lesson 18", example: "他随手关上了门。" },
+  { id: "717", hanzi: "分辨", pinyin: "fēnbiàn", indonesian: "mendiferensiasi", category: "HSK5A Lesson 18", example: "他能分辨真假。" },
+  { id: "718", hanzi: "挥", pinyin: "huī", indonesian: "mengayunkan", category: "HSK5A Lesson 18", example: "他挥手向大家告别。" },
+  { id: "719", hanzi: "可见", pinyin: "kějiàn", indonesian: "dpt dilihat bahwa", category: "HSK5A Lesson 18", example: "可见努力的重要性。" },
+  { id: "720", hanzi: "哪怕", pinyin: "nǎpà", indonesian: "sekalipun", category: "HSK5A Lesson 18", example: "哪怕下雨，我们也要去比赛。" },
+  { id: "721", hanzi: "元素", pinyin: "yuánsù", indonesian: "elemen", category: "HSK5A Lesson 18", example: "这些元素构成了整个设计。" },
+  { id: "722", hanzi: "调整", pinyin: "tiáozhěnɡ", indonesian: "mengatur kembali", category: "HSK5A Lesson 18", example: "请调整你的座位。" },
+  { id: "723", hanzi: "位置", pinyin: "wèizhì", indonesian: "posisi/ lokasi", category: "HSK5A Lesson 18", example: "椅子的位置很重要。" },
+  { id: "724", hanzi: "含意", pinyin: "hányì", indonesian: "arti/ maksud", category: "HSK5A Lesson 18", example: "这句话的含意很深。" },
+  { id: "725", hanzi: "区域", pinyin: "qūyù", indonesian: "region/ distrik", category: "HSK5A Lesson 18", example: "这个区域禁止停车。" },
+  { id: "726", hanzi: "活跃", pinyin: "huóyuè", indonesian: "aktif/ mengaktifkan", category: "HSK5A Lesson 18", example: "他在课堂上很活跃。" },
+  { id: "727", hanzi: "布局", pinyin: "bùjú", indonesian: "komposisi (gambar/ karangan)", category: "HSK5A Lesson 18", example: "这幅画的布局很合理。" },
+  { id: "728", hanzi: "事实", pinyin: "shìshí", indonesian: "fakta/ kenyataan", category: "HSK5A Lesson 18", example: "事实胜于雄辩。" },
+  { id: "729", hanzi: "目前", pinyin: "mùqián", indonesian: "dewasa ini/kini", category: "HSK5A Lesson 18", example: "目前情况良好。" },
+  { id: "730", hanzi: "证据", pinyin: "zhènɡjù", indonesian: "bukti", category: "HSK5A Lesson 18", example: "警方收集了证据。" },
+  { id: "731", hanzi: "话题", pinyin: "huàtí", indonesian: "topik pembicaraan", category: "HSK5A Lesson 18", example: "这是今天的热门话题。" }
+
+];
+
+
+    // Default configuration
+    const defaultConfig = {
+      app_title: "HSK 5A Mandarin - Indonesia (lcnpalembang-08994477998)",
+      subtitle: "Pelajari 731 Kosakata HSK 5A",
+      search_placeholder: "Cari kata...",
+      background_color: "#faf8f3",
+      card_color: "#ffffff",
+      primary_color: "#B11226",
+      text_color: "#4a5568",
+      secondary_color: "#1e3a8a",
+      font_family: "Montserrat",
+      font_size: 12
+    };
+
+    let allRecords = [];
+    let displayMode = 'list';
+    let searchQuery = '';
+    let selectedCategory = 'all';
+    let currentSlideIndex = 0;
+
+    // Data SDK Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        allRecords = data || [];
+        renderApp();
+      }
+    };
+
+    // Check if word is learned
+    function isLearned(wordId) {
+      return allRecords.some(r => r.word_id === wordId && r.learned === true);
+    }
+
+    // Toggle learned status
+    async function toggleLearned(wordId) {
+      if (!window.dataSdk) return;
+      
+      const existingRecord = allRecords.find(r => r.word_id === wordId);
+      
+      if (existingRecord) {
+        const updated = { ...existingRecord, learned: !existingRecord.learned };
+        const result = await window.dataSdk.update(updated);
+        if (!result.isOk) {
+          showToast("❌ Gagal memperbarui", "error");
+        }
+      } else {
+        if (allRecords.length >= 999) {
+          showToast("⚠️ Batas maksimum 999 kata tercapai", "error");
+          return;
+        }
+        const result = await window.dataSdk.create({
+          word_id: wordId,
+          learned: true,
+          marked_at: new Date().toISOString()
+        });
+        if (!result.isOk) {
+          showToast("❌ Gagal menyimpan", "error");
+        } else {
+          showToast("✅ Ditandai sebagai sudah dipelajari!", "success");
+        }
+      }
+    }
+
+    // Show toast message
+    function showToast(text, type) {
+      const toast = document.createElement('div');
+      toast.textContent = text;
+      toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 16px 24px;
+        background: ${type === 'error' ? '#ef4444' : '#10b981'};
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        z-index: 10000;
+        font-size: 15px;
+        font-weight: 500;
+        animation: slideIn 0.3s ease;
+      `;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2700);
+    }
+
+    // Play audio pronunciation using Web Speech API
+    function playAudio(text) {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN';
+        utterance.rate = 0.8;
+        utterance.pitch = 1;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+        showToast("🔊 Memutar audio...", "success");
+      } else {
+        showToast("❌ Browser tidak mendukung audio", "error");
+      }
+    }
+
+    // Filter vocabulary
+    function getFilteredVocab() {
+      return hsk2Vocabulary.filter(word => {
+        const matchesSearch = searchQuery === '' || 
+          word.hanzi.includes(searchQuery) ||
+          word.pinyin.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          word.indonesian.toLowerCase().includes(searchQuery.toLowerCase());
+        
+        const matchesCategory = selectedCategory === 'all' || word.category === selectedCategory;
+        
+        return matchesSearch && matchesCategory;
+      });
+    }
+
+    // Get unique categories
+    function getCategories() {
+      const categories = [...new Set(hsk2Vocabulary.map(w => w.category))];
+      return categories.sort();
+    }
+
+    // Navigate slides
+    function navigateSlide(direction) {
+      const filteredVocab = getFilteredVocab();
+      if (direction === 'next') {
+        currentSlideIndex = (currentSlideIndex + 1) % (filteredVocab.length + 1);
+      } else {
+        currentSlideIndex = (currentSlideIndex - 1 + filteredVocab.length + 1) % (filteredVocab.length + 1);
+      }
+      renderApp();
+    }
+
+    // Main render function
+    function renderApp() {
+      const config = window.elementSdk?.config || defaultConfig;
+      const filteredVocab = getFilteredVocab();
+      const learnedCount = hsk2Vocabulary.filter(w => isLearned(w.id)).length;
+      const progress = ((learnedCount / hsk2Vocabulary.length) * 100).toFixed(1);
+
+      const app = document.getElementById('app');
+      app.style.backgroundColor = config.background_color;
+      app.style.fontFamily = `${config.font_family}, sans-serif`;
+      
+      app.innerHTML = `
+        <div style="min-height: 100%; background: ${config.background_color};">
+          <!-- Header -->
+          <header style="background: linear-gradient(135deg, ${config.primary_color} 0%, #8b0e1f 100%); color: white; padding: 28px 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15);">
+            <div style="max-width: 1400px; margin: 0 auto;">
+              <h1 style="font-size: ${config.font_size * 2.25}px; font-weight: 700; margin: 0 0 6px 0; font-family: ${config.font_family}, sans-serif;">${config.app_title}</h1>
+              <p style="font-size: ${config.font_size * 1.0625}px; opacity: 0.95; margin: 0 0 20px 0; font-family: ${config.font_family}, sans-serif;">${config.subtitle}</p>
+              
+              <!-- Progress Bar with Animation -->
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <span style="font-size: ${config.font_size * 0.875}px; opacity: 0.95;">     Progress Belajar</span>
+                  <span style="font-size: ${config.font_size * 0.9375}px; font-weight: 600;">${learnedCount}/${hsk2Vocabulary.length} (${progress}%)</span>
+                </div>
+                <div style="background: rgba(255,255,255,0.25); height: 10px; border-radius: 10px; overflow: hidden;">
+                  <div class="progress-bar" style="background: ${config.secondary_color}; height: 100%; width: ${progress}%; border-radius: 10px; transition: width 0.5s ease;"></div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- Controls -->
+          <div style="background: white; border-bottom: 2px solid ${config.secondary_color}; padding: 18px 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
+            <div style="max-width: 1400px; margin: 0 auto;">
+              <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                <!-- Search -->
+                <div style="flex: 1; min-width: 260px;">
+                  <input 
+                    type="text" 
+                    id="searchInput"
+                    placeholder="${config.search_placeholder}"
+                    value="${searchQuery}"
+                    style="width: 100%; padding: 11px 16px; border: 2px solid ${config.secondary_color}40; border-radius: 10px; font-size: ${config.font_size}px; transition: all 0.3s; font-family: ${config.font_family}, sans-serif;"
+                  />
+                </div>
+
+                <!-- Category Filter -->
+                <select 
+                  id="categorySelect"
+                  style="padding: 11px 16px; border: 2px solid ${config.secondary_color}40; border-radius: 10px; font-size: ${config.font_size}px; background: white; cursor: pointer; font-family: ${config.font_family}, sans-serif; font-weight: 500;"
+                >
+                  <option value="all">📚 Semua Kategori</option>
+                  ${getCategories().map(cat => `<option value="${cat}" ${selectedCategory === cat ? 'selected' : ''}>${cat}</option>`).join('')}
+                </select>
+
+                <!-- Display Mode -->
+                <div style="display: flex; gap: 6px; background: ${config.secondary_color}30; padding: 4px; border-radius: 10px;">
+                  ${['list', 'flashcard', 'slide'].map(mode => `
+                    <button 
+                      data-mode="${mode}"
+                      class="mode-btn"
+                      style="padding: 10px 18px; border: none; border-radius: 8px; background: ${displayMode === mode ? config.primary_color : 'transparent'}; color: ${displayMode === mode ? 'white' : config.primary_color}; font-weight: ${displayMode === mode ? '600' : '500'}; cursor: pointer; transition: all 0.3s; font-size: ${config.font_size * 0.875}px; font-family: ${config.font_family}, sans-serif;"
+                    >
+                      ${mode === 'list' ? '📋 Daftar' : mode === 'flashcard' ? '🃏 Flashcard' : '📊 Slide'}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div style="max-width: 1400px; margin: 0 auto; padding: 28px 24px;">
+            ${filteredVocab.length === 0 ? `
+              <div style="text-align: center; padding: 80px 20px; color: ${config.text_color}; opacity: 0.6;">
+                <div style="font-size: ${config.font_size * 3.5}px; margin-bottom: 16px;">🔍</div>
+                <div style="font-size: ${config.font_size * 1.375}px; font-weight: 600;">Tidak ada hasil</div>
+                <div style="font-size: ${config.font_size}px; margin-top: 8px;">Coba kata kunci lain</div>
+              </div>
+            ` : renderContent(filteredVocab, config)}
+          </div>
+        </div>
+      `;
+
+      attachEventListeners();
+    }
+
+    // Render content based on mode
+    function renderContent(vocab, config) {
+      if (displayMode === 'list') {
+        return `
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+            ${vocab.map(word => `
+              <div class="vocab-card" style="background: ${config.card_color}; border-radius: 18px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); position: relative; border: 2px solid ${config.secondary_color}25;">
+                <!-- Learned Badge -->
+                <button 
+                  class="learn-btn"
+                  data-word-id="${word.id}"
+                  style="position: absolute; top: 16px; right: 16px; background: ${isLearned(word.id) ? config.primary_color : config.secondary_color}40; color: ${isLearned(word.id) ? 'white' : config.primary_color}; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: ${config.font_size * 1.25}px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.12);"
+                  title="Tandai sudah dipelajari"
+                >
+                  ${isLearned(word.id) ? '✓' : '○'}
+                </button>
+
+                <!-- Audio Button -->
+                <button 
+                  class="audio-btn"
+                  data-text="${word.hanzi}"
+                  style="position: absolute; top: 16px; right: 60px; background: ${config.secondary_color}; color: ${config.primary_color}; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: ${config.font_size * 1.125}px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.12);"
+                  title="Dengarkan pelafalan"
+                >
+                  🔊
+                </button>
+                
+                <!-- Hanzi (Extra Large) -->
+                <div class="chinese-font" style="font-size: ${config.font_size * 5.5}px; font-weight: 700; color: ${config.primary_color}; margin-bottom: 12px; line-height: 1; text-align: center; text-shadow: 2px 2px 4px rgba(0,0,0,0.05);">${word.hanzi}</div>
+                
+                <!-- Category Badge -->
+                <div class="category-badge" style="display: inline-block; padding: 6px 14px; background: ${config.secondary_color}50; color: ${config.primary_color}; border-radius: 24px; font-size: ${config.font_size * 0.875}px; font-weight: 600; margin-bottom: 12px;">${word.category}</div>
+                
+                <!-- Hover Content (Enhanced - Smooth Fade + Rise) -->
+                <div class="hover-content" style="background: rgba(255, 255, 255, 0.98); border-radius: 16px; border: 2px solid ${config.primary_color}35; margin-top: 16px; backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0,0,0,0.1);">
+                  <!-- Pinyin -->
+                  <div style="font-size: ${config.font_size * 1.5}px; color: ${config.text_color}; font-weight: 700; letter-spacing: 0.8px; margin-bottom: 12px; text-align: center; font-family: ${config.font_family}, Poppins, sans-serif;">${word.pinyin}</div>
+                  
+                  <!-- Arti Indonesia -->
+                  <div style="font-size: ${config.font_size * 1.125}px; color: ${config.secondary_color}; font-weight: 600; line-height: 1.6; text-align: center; margin-bottom: 12px; font-family: ${config.font_family}, Poppins, sans-serif;">${word.indonesian}</div>
+                  
+                  <!-- Category -->
+                  <div style="font-size: ${config.font_size * 0.875}px; color: ${config.text_color}; opacity: 0.65; font-style: italic; text-align: center; font-family: ${config.font_family}, sans-serif;">${word.category}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (displayMode === 'flashcard') {
+        return `
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px;">
+            ${vocab.map(word => `
+              <div class="flashcard" data-word-id="${word.id}">
+                <div class="flashcard-inner">
+                  <!-- Front -->
+                  <div class="flashcard-front" style="background: linear-gradient(135deg, ${config.card_color} 0%, ${config.secondary_color}20 100%); box-shadow: 0 6px 20px rgba(0,0,0,0.15); border: 3px solid ${config.secondary_color}50;">
+                    <button 
+                      class="learn-btn"
+                      data-word-id="${word.id}"
+                      style="position: absolute; top: 16px; right: 16px; background: ${isLearned(word.id) ? config.primary_color : config.secondary_color}40; color: ${isLearned(word.id) ? 'white' : config.primary_color}; border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: ${config.font_size * 1.25}px; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.2);"
+                    >
+                      ${isLearned(word.id) ? '✓' : '○'}
+                    </button>
+                    
+                    <button 
+                      class="audio-btn"
+                      data-text="${word.hanzi}"
+                      style="position: absolute; top: 16px; right: 62px; background: ${config.secondary_color}; color: ${config.primary_color}; border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: ${config.font_size * 1.125}px; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.2);"
+                    >
+                      🔊
+                    </button>
+
+                    <div class="chinese-font" style="font-size: ${config.font_size * 5}px; font-weight: 700; color: ${config.primary_color}; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">${word.hanzi}</div>
+                    <div style="font-size: ${config.font_size * 1.375}px; color: ${config.text_color}; opacity: 0.75; font-weight: 500; margin-bottom: 8px;">${word.pinyin}</div>
+                    <div style="display: inline-block; padding: 6px 16px; background: ${config.secondary_color}60; color: ${config.primary_color}; border-radius: 20px; font-size: ${config.font_size * 0.875}px; font-weight: 600; margin-top: 16px;">${word.category}</div>
+                    <div style="margin-top: 32px; font-size: ${config.font_size * 0.9375}px; color: ${config.text_color}; opacity: 0.6;">👆 Klik untuk lihat arti</div>
+                  </div>
+                  
+                  <!-- Back -->
+                  <div class="flashcard-back" style="background: linear-gradient(135deg, ${config.primary_color} 0%, #8b0e1f 100%); color: white; box-shadow: 0 6px 20px rgba(0,0,0,0.2);">
+                    <div style="font-size: ${config.font_size * 2}px; font-weight: 700; text-align: center; margin-bottom: 16px; line-height: 1.3; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">📖 ${word.indonesian}</div>
+                    <div style="width: 100%; padding: 18px; background: rgba(255,255,255,0.2); border-radius: 12px; backdrop-filter: blur(10px); box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);">
+                      <div class="chinese-font" style="font-size: ${config.font_size * 1.25}px; margin-bottom: 10px; opacity: 0.95; font-weight: 500;">💬 ${word.example}</div>
+                    </div>
+                    <div style="margin-top: 28px; font-size: ${config.font_size * 0.9375}px; opacity: 0.8;">👆 Klik untuk kembali</div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (displayMode === 'slide') {
+        if (currentSlideIndex > vocab.length) currentSlideIndex = 0;
+        if (currentSlideIndex < 0) currentSlideIndex = vocab.length;
+        
+        if (currentSlideIndex === vocab.length) {
+          return `
+            <div style="max-width: 900px; margin: 0 auto;">
+              <!-- Closing Slide -->
+              <div style="background: linear-gradient(135deg, ${config.primary_color} 0%, #8b0e1f 100%); border-radius: 24px; padding: 80px 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); position: relative; min-height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white;">
+                <div style="font-size: ${config.font_size * 7}px; margin-bottom: 24px; animation: pulse 2s infinite;">🎉</div>
+                
+                <h2 style="font-size: ${config.font_size * 3.5}px; font-weight: 700; margin: 0 0 32px 0; font-family: ${config.font_family}, sans-serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">Selamat!</h2>
+                
+                <div style="background: rgba(255,255,255,0.15); border-radius: 20px; padding: 32px 40px; backdrop-filter: blur(10px); margin-bottom: 40px; max-width: 600px;">
+                  <p style="font-size: ${config.font_size * 1.5}px; font-weight: 600; margin: 0 0 12px 0; opacity: 0.95; line-height: 1.5;">Anda telah mempelajari</p>
+                  <p style="font-size: ${config.font_size * 4}px; font-weight: 700; margin: 0; text-shadow: 3px 3px 6px rgba(0,0,0,0.3);">${vocab.length} Kosakata</p>
+                  <p style="font-size: ${config.font_size * 1.375}px; font-weight: 500; margin: 12px 0 0 0; opacity: 0.9;">HSK 2 (3.0)</p>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 500px;">
+                  <button 
+                    id="restartSlide"
+                    style="padding: 18px 32px; background: white; color: ${config.primary_color}; border: none; border-radius: 14px; font-size: ${config.font_size * 1.125}px; font-weight: 700; cursor: pointer; transition: all 0.3s; font-family: ${config.font_family}, sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; gap: 10px;"
+                    onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 16px rgba(0,0,0,0.25)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.2)';"
+                  >
+                    <span>🔄</span> Ulangi Materi
+                  </button>
+                  
+                  <button 
+                    id="practiceMode"
+                    style="padding: 18px 32px; background: rgba(255,255,255,0.2); color: white; border: 2px solid white; border-radius: 14px; font-size: ${config.font_size * 1.0625}px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: ${config.font_family}, sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; gap: 10px;"
+                    onmouseover="this.style.background='rgba(255,255,255,0.3)'; this.style.transform='translateY(-2px)';"
+                    onmouseout="this.style.background='rgba(255,255,255,0.2)'; this.style.transform='translateY(0)';"
+                  >
+                    <span>📝</span> Latihan Mandiri
+                  </button>
+                </div>
+                
+                <div style="margin-top: 48px; padding: 20px 32px; background: rgba(0,0,0,0.2); border-radius: 12px; backdrop-filter: blur(10px);">
+                  <p style="font-size: ${config.font_size * 0.9375}px; margin: 0; opacity: 0.85;">✨ Kata yang sudah dipelajari: <strong>${hsk2Vocabulary.filter(w => isLearned(w.id)).length}/${hsk2Vocabulary.length}</strong></p>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: center; gap: 20px; margin-top: 28px;">
+                <button 
+                  id="prevSlide"
+                  style="padding: 14px 32px; background: ${config.card_color}; color: ${config.primary_color}; border: 2px solid ${config.primary_color}; border-radius: 12px; font-size: ${config.font_size * 1.0625}px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: ${config.font_family}, sans-serif; box-shadow: 0 3px 10px rgba(0,0,0,0.1);"
+                >
+                  ← Kembali ke Materi
+                </button>
+              </div>
+            </div>
+          `;
+        }
+        
+        const word = vocab[currentSlideIndex];
+        return `
+          <div style="max-width: 900px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 24px; padding: 16px 24px; background: linear-gradient(135deg, ${config.primary_color} 0%, #8b0e1f 100%); border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+              <div style="color: white; font-size: ${config.font_size * 1.375}px; font-weight: 700; font-family: ${config.font_family}, sans-serif;">
+                Kosakata HSK 2 (3.0) — Bagian ${Math.floor(currentSlideIndex / 10) + 1}
+              </div>
+              <div style="color: white; opacity: 0.85; font-size: ${config.font_size * 0.875}px; font-weight: 500; margin-top: 4px;">
+                Kata ${currentSlideIndex + 1} dari ${vocab.length}
+              </div>
+            </div>
+
+            <div style="background: ${config.card_color}; border-radius: 24px; padding: 60px 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); border: 3px solid ${config.secondary_color}50; position: relative; min-height: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+              <button 
+                class="learn-btn"
+                data-word-id="${word.id}"
+                style="position: absolute; top: 20px; right: 20px; background: ${isLearned(word.id) ? config.primary_color : config.secondary_color}40; color: ${isLearned(word.id) ? 'white' : config.primary_color}; border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: ${config.font_size * 1.375}px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); transition: all 0.3s;"
+              >
+                ${isLearned(word.id) ? '✓' : '○'}
+              </button>
+
+              <button 
+                class="audio-btn"
+                data-text="${word.hanzi}"
+                style="position: absolute; top: 20px; right: 72px; background: ${config.secondary_color}; color: ${config.primary_color}; border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: ${config.font_size * 1.25}px; box-shadow: 0 3px 8px rgba(0,0,0,0.2);"
+              >
+                🔊
+              </button>
+
+              <div class="chinese-font" style="font-size: ${config.font_size * 6.5}px; font-weight: 700; color: ${config.primary_color}; margin-bottom: 24px; line-height: 1; text-shadow: 3px 3px 6px rgba(0,0,0,0.1);">${word.hanzi}</div>
+              
+              <div style="font-size: ${config.font_size * 1.75}px; color: ${config.text_color}; opacity: 0.75; font-weight: 500; margin-bottom: 24px;">${word.pinyin}</div>
+              
+              <div style="display: inline-block; padding: 8px 20px; background: ${config.secondary_color}70; color: ${config.primary_color}; border-radius: 25px; font-size: ${config.font_size * 0.9375}px; font-weight: 600; margin-bottom: 32px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">${word.category}</div>
+              
+              <div style="font-size: ${config.font_size * 1.5}px; color: ${config.text_color}; font-weight: 700; text-align: center; margin-bottom: 24px;">📖 ${word.indonesian}</div>
+              
+              <div style="width: 100%; max-width: 600px; padding: 24px; background: ${config.secondary_color}25; border-radius: 16px; border-left: 5px solid ${config.primary_color};">
+                <div class="chinese-font" style="font-size: ${config.font_size * 1.25}px; color: ${config.text_color}; margin-bottom: 8px; font-weight: 500;">💬 ${word.example}</div>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 28px;">
+              <button 
+                id="prevSlide"
+                style="padding: 14px 32px; background: ${config.card_color}; color: ${config.primary_color}; border: 2px solid ${config.primary_color}; border-radius: 12px; font-size: ${config.font_size * 1.0625}px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: ${config.font_family}, sans-serif; box-shadow: 0 3px 10px rgba(0,0,0,0.1);"
+              >
+                ← Sebelumnya
+              </button>
+              <button 
+                id="nextSlide"
+                style="padding: 14px 32px; background: ${config.primary_color}; color: white; border: none; border-radius: 12px; font-size: ${config.font_size * 1.0625}px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: ${config.font_family}, sans-serif; box-shadow: 0 3px 10px rgba(0,0,0,0.15);"
+              >
+                Selanjutnya →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Attach event listeners
+    function attachEventListeners() {
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          currentSlideIndex = 0;
+          renderApp();
+        });
+      }
+
+      const categorySelect = document.getElementById('categorySelect');
+      if (categorySelect) {
+        categorySelect.addEventListener('change', (e) => {
+          selectedCategory = e.target.value;
+          currentSlideIndex = 0;
+          renderApp();
+        });
+      }
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          displayMode = e.target.dataset.mode;
+          currentSlideIndex = 0;
+          renderApp();
+        });
+      });
+
+      document.querySelectorAll('.learn-btn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const wordId = e.target.closest('.learn-btn').dataset.wordId;
+          await toggleLearned(wordId);
+        });
+      });
+
+      document.querySelectorAll('.audio-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const text = e.target.closest('.audio-btn').dataset.text;
+          playAudio(text);
+        });
+      });
+
+      document.querySelectorAll('.flashcard-front, .flashcard-back').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('.learn-btn') && !e.target.closest('.audio-btn')) {
+            const flashcard = e.target.closest('.flashcard');
+            if (flashcard) {
+              flashcard.classList.toggle('flipped');
+            }
+          }
+        });
+      });
+
+      const prevBtn = document.getElementById('prevSlide');
+      const nextBtn = document.getElementById('nextSlide');
+      if (prevBtn) prevBtn.addEventListener('click', () => navigateSlide('prev'));
+      if (nextBtn) nextBtn.addEventListener('click', () => navigateSlide('next'));
+
+      const restartBtn = document.getElementById('restartSlide');
+      const practiceBtn = document.getElementById('practiceMode');
+      
+      if (restartBtn) {
+        restartBtn.addEventListener('click', () => {
+          currentSlideIndex = 0;
+          renderApp();
+          showToast("🔄 Memulai dari awal!", "success");
+        });
+      }
+      
+      if (practiceBtn) {
+        practiceBtn.addEventListener('click', () => {
+          displayMode = 'flashcard';
+          currentSlideIndex = 0;
+          renderApp();
+          showToast("📝 Mode Flashcard aktif!", "success");
+        });
+      }
+    }
+
+    // Element SDK configuration
+    async function onConfigChange(config) {
+      renderApp();
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.card_color || defaultConfig.card_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              if (window.elementSdk) {
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            if (window.elementSdk) {
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            if (window.elementSdk) {
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["app_title", config.app_title || defaultConfig.app_title],
+        ["subtitle", config.subtitle || defaultConfig.subtitle],
+        ["search_placeholder", config.search_placeholder || defaultConfig.search_placeholder]
+      ]);
+    }
+
+    // Initialize SDKs
+    async function initApp() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error("Failed to initialize Data SDK");
+        }
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+
+      renderApp();
+    }
+
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b3f8961607f5f5c',t:'MTc2Njc0MTE4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
